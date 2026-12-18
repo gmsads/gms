@@ -70,7 +70,7 @@ export const companyInfo = {
   ],
   socialLinks: {
     facebook: 'https://www.facebook.com/GlobalMarketingSolutionsAds',
-    instagram: 'https://www.instagram.com/global_marketing_solutions_gms/',
+    instagram: 'https://www.instagram.com/gms_ads?knvt=MTZ0ZmU4N2ZiOWo3bw==',
     pinterest: 'https://pin.it/HesPTZdlg',
     linkedin: 'https://www.linkedin.com/in/rudraram-bala-brahma-chary-483788345',
     youtube: 'https://www.youtube.com/@global-marketing-solutions',

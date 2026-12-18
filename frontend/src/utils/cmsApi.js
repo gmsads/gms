@@ -1,9 +1,20 @@
 // API helpers for Services, Products, and Portfolio (Our Work) — MongoDB MERN Integration
 
-const API_BASE =
+const RAW_API_BASE =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) ||
   (typeof process !== 'undefined' && process.env?.VITE_API_URL) ||
   '';
+const API_BASE = String(RAW_API_BASE).trim().replace(/\/+$/, '');
+
+async function safeParseJson(res) {
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      `Backend API returned HTTP ${res.status} (non-JSON). Please verify VITE_API_URL is set to your deployed backend URL.`
+    );
+  }
+  return res.json();
+}
 
 /* ==================== SERVICES ==================== */
 export async function fetchDynamicServicesApi() {

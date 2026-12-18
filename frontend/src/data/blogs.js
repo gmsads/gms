@@ -21,10 +21,21 @@ export function getBlogBySlug() {
 }
 
 // Backend API helpers (MERN Stack MongoDB Integration)
-const API_BASE =
+const RAW_API_BASE =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) ||
   (typeof process !== 'undefined' && process.env?.VITE_API_URL) ||
   '';
+const API_BASE = String(RAW_API_BASE).trim().replace(/\/+$/, '');
+
+async function safeParseJson(res) {
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      `Backend API returned HTTP ${res.status} (non-JSON). Please set VITE_API_URL to your deployed backend URL and redeploy the frontend.`
+    );
+  }
+  return res.json();
+}
 
 export async function fetchBlogsFromApi({ category, search } = {}) {
   try {
@@ -61,7 +72,7 @@ export async function adminLoginApi(username, password) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, password })
   });
-  const result = await res.json();
+  const result = await safeParseJson(res);
   if (!res.ok || !result.success) {
     throw new Error(result.message || 'Invalid admin credentials');
   }

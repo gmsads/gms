@@ -58,8 +58,9 @@ export async function submitEnquiryLead(formData) {
 
   // Save enquiry to MongoDB backend for Admin Dashboard tracking
   try {
-    const apiBase =
+    const rawApiBase =
       (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) || '';
+    const apiBase = String(rawApiBase).trim().replace(/\/+$/, '');
     const sourcePage = typeof window !== 'undefined' ? window.location.pathname : '/';
     const dbRes = await fetch(`${apiBase}/api/enquiries`, {
       method: 'POST',
