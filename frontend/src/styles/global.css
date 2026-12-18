@@ -1,0 +1,328 @@
+@import './variables.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: #0F294A;
+    background-color: #F6F9FC;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background-color: #F6F9FC;
+    color: #0F294A;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background-color: rgba(245, 184, 46, 0.3);
+    color: #0F294A;
+  }
+}
+
+@layer utilities {
+  /* Quotation Mobile Blue Gradient */
+  .bg-gms-gradient {
+    background-color: #0E69BD;
+    background-image: linear-gradient(135deg, #1552A4 0%, #0E69BD 52%, #137BC3 100%);
+  }
+
+  .bg-gms-gradient-hover:hover,
+  .hover\:bg-gms-gradient-hover:hover {
+    background-color: #0B58A2;
+    background-image: linear-gradient(135deg, #10438A 0%, #0B58A2 52%, #0F67A6 100%);
+    color: #FFFFFF;
+  }
+
+  .hover\:bg-gms-gradient:hover {
+    background-color: #0E69BD;
+    background-image: linear-gradient(135deg, #1552A4 0%, #0E69BD 52%, #137BC3 100%);
+    color: #FFFFFF;
+  }
+
+  /* Rich Quotation Blue Hero & Section Canvas (Replaces Dark Navy) */
+  .bg-gms-dark-gradient {
+    background-color: #125BB0;
+    background-image: linear-gradient(135deg, #0D448A 0%, #125BB0 50%, #0E74C4 100%);
+  }
+
+  /* Rich Yellow-Gold Gradient */
+  .bg-gold-gradient {
+    background-color: #FBBF24;
+    background-image: linear-gradient(135deg, #F59E0B 0%, #FBBF24 52%, #FDE047 100%);
+    color: #0B2545;
+  }
+
+  .hover\:bg-gold-gradient-hover:hover {
+    background-color: #F59E0B;
+    background-image: linear-gradient(135deg, #D97706 0%, #F59E0B 52%, #FBBF24 100%);
+    color: #0B2545;
+  }
+
+  .bg-primary {
+    background-color: #0F5298;
+  }
+
+  .bg- primary-dark {
+    background-color: #0B3E78;
+  }
+
+  .bg-secondary {
+    background-color: #1565B8;
+  }
+
+  .bg-ivory {
+    background-color: #F6F9FC;
+  }
+
+  .hover\:bg-ivory:hover {
+    background-color: #F6F9FC;
+  }
+
+  .bg-surface {
+    background-color: #FFFFFF;
+  }
+
+  .bg-brand-indigo {
+    background-color: #0E56A8;
+  }
+
+  .hover\:bg-brand-indigo:hover {
+    background-color: #0E56A8;
+    color: #FFFFFF;
+  }
+
+  .text-brand-indigo {
+    color: #0E56A8;
+  }
+
+  .hover\:text-brand-indigo:hover,
+  .group:hover .group-hover\:text-brand-indigo {
+    color: #0E56A8;
+  }
+
+  .border-brand-indigo {
+    border-color: #0E56A8;
+  }
+
+  .hover\:border-brand-indigo:hover {
+    border-color: #0E56A8;
+  }
+
+  /* Rich Yellow-Gold Accents */
+  .text-gold {
+    color: #D99B06;
+  }
+
+  .text-gold-bright {
+    color: #FACC15;
+  }
+
+  .hover\:text-gold:hover,
+  .group:hover .group-hover\:text-gold {
+    color: #D99B06;
+  }
+
+  .bg-gold {
+    background-color: #F5B82E;
+  }
+
+  .border-gold {
+    border-color: #F5B82E;
+  }
+
+  .hover\:border-gold:hover {
+    border-color: #F5B82E;
+  }
+
+  /* Remap sky-300 / sky-400 on blue sections to Rich Yellow-Gold so every dark/blue section shines with Gold */
+  .text-sky-300,
+  .text-sky-400 {
+    color: #FACC15;
+  }
+
+  .text-sky-200 {
+    color: #FDE047;
+  }
+
+  .bg-sky-400 {
+    background-color: #FACC15;
+  }
+
+  .border-sky-300\/25,
+  .border-sky-300\/40,
+  .border-sky-400\/30,
+  .border-sky-400\/35,
+  .border-sky-400\/50 {
+    border-color: rgba(250, 204, 21, 0.45);
+  }
+
+  .text-ink {
+    color: #0F294A;
+  }
+
+  .text-ink-muted {
+    color: #4A6280;
+  }
+
+  .border-border {
+    border-color: #D8E4F3;
+  }
+
+  .hover\:text-white:hover {
+    color: #FFFFFF !important;
+  }
+
+  .shadow-gold-glow {
+    box-shadow: 0 10px 26px -6px rgba(245, 184, 46, 0.45);
+  }
+
+  .shadow-blue-glow {
+    box-shadow: 0 10px 26px -6px rgba(14, 105, 189, 0.42);
+  }
+
+  .shadow-editorial {
+    box-shadow: 0 10px 28px -8px rgba(14, 86, 168, 0.10);
+  }
+
+  .shadow-editorial-lg {
+    box-shadow: 0 20px 48px -12px rgba(14, 86, 168, 0.18);
+  }
+
+  .font-heading-display {
+    font-family: var(--font-heading);
+    font-size: var(--text-display);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .font-heading-h1 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h1);
+    line-height: 1.12;
+    letter-spacing: -0.026em;
+  }
+
+  .font-heading-h2 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h2);
+    line-height: 1.16;
+    letter-spacing: -0.022em;
+  }
+
+  .font-heading-h3 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+    line-height: 1.22;
+    letter-spacing: -0.018em;
+  }
+
+  .section-padding {
+    padding-top: var(--section-py);
+    padding-bottom: var(--section-py);
+  }
+
+  .container-luxury {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1rem, 3.5vw, 2.5rem);
+    padding-right: clamp(1rem, 3.5vw, 2.5rem);
+  }
+
+  /* Rich Yellow-Gold Shimmer Gradient for Hero Headline Highlight */
+  .text-gms-gradient {
+    background: linear-gradient(90deg, #FDE047 0%, #FBBF24 55%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gms-brand {
+    background: linear-gradient(135deg, #0E56A8 0%, #137BC3 55%, #D99B06 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .animate-marquee-ltr {
+    display: flex;
+    width: max-content;
+    animation: gms-marquee-ltr 40s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-marquee-rtl {
+    display: flex;
+    width: max-content;
+    animation: gms-marquee-rtl 38s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-marquee-ltr:hover,
+  .animate-marquee-rtl:hover {
+    animation-play-state: paused;
+  }
+
+  .card-hover-lift {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  }
+
+  .card-hover-lift:hover {
+    box-shadow: 0 14px 32px -8px rgba(14, 86, 168, 0.15);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes gms-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes gms-marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Respect user reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

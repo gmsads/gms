@@ -1,0 +1,36 @@
+{
+  "redirects": [
+    { "source": "/services/atl", "destination": "/products/atl", "statusCode": 301 },
+    { "source": "/service/atl", "destination": "/products/atl", "statusCode": 301 },
+    { "source": "/services/btl", "destination": "/products/btl", "statusCode": 301 },
+    { "source": "/service/btl", "destination": "/products/btl", "statusCode": 301 },
+    { "source": "/services/digital", "destination": "/products/digital", "statusCode": 301 },
+    { "source": "/service/digital", "destination": "/products/digital", "statusCode": 301 },
+    { "source": "/services/webdev", "destination": "/products/web", "statusCode": 301 },
+    { "source": "/service/webdev", "destination": "/products/web", "statusCode": 301 },
+    { "source": "/services/designing", "destination": "/products/design", "statusCode": 301 },
+    { "source": "/service/designing", "destination": "/products/design", "statusCode": 301 },
+    { "source": "/services/printing", "destination": "/products/printing", "statusCode": 301 },
+    { "source": "/service/printing", "destination": "/products/printing", "statusCode": 301 },
+    { "source": "/about", "destination": "/about-us", "statusCode": 301 },
+    { "source": "/contact", "destination": "/contact-us", "statusCode": 301 },
+    { "source": "/clientele", "destination": "/testimonials", "statusCode": 301 },
+    { "source": "/our-work", "destination": "/portfolio", "statusCode": 301 },
+    { "source": "/profile.html", "destination": "/about-us", "statusCode": 301 },
+    { "source": "/products-services.html", "destination": "/products", "statusCode": 301 },
+    { "source": "/photos.html", "destination": "/portfolio", "statusCode": 301 },
+    { "source": "/gallery.html", "destination": "/portfolio", "statusCode": 301 },
+    { "source": "/testimonial.html", "destination": "/testimonials", "statusCode": 301 },
+    { "source": "/enquiry.html", "destination": "/contact-us", "statusCode": 301 },
+    { "source": "/privacy.html", "destination": "/privacy", "statusCode": 301 },
+    { "source": "/privacy-policy", "destination": "/privacy", "statusCode": 301 },
+    { "source": "/terms.html", "destination": "/terms", "statusCode": 301 },
+    { "source": "/terms-and-conditions", "destination": "/terms", "statusCode": 301 }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

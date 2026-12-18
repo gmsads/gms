@@ -1,0 +1,32 @@
+:root {
+  /* Quotation Royal-Cerulean Blue + Rich Yellow-Gold Luxury Palette 
+  --bg-primary: #0F5298;
+  --bg-secondary: #1565B8;
+  --brand-indigo: #0E56A8;
+  --brand-royal: #0E69BD;
+  --accent-gold: #F5B82E;
+  --accent-gold-light: #FACC15;
+  --accent-gold-dark: #C88A04;
+  --bg-light: #F6F9FC;
+  --bg-card: #FFFFFF;
+  --text-primary: #0F294A;
+  --text-secondary: #4A6280;
+  --border-subtle: #D8E4F3;
+
+  /* Typography */
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Fluid Responsive Typography using CSS clamp() */
+  --text-display: clamp(2rem, 3.8vw + 0.85rem, 3.65rem);
+  --text-h1: clamp(1.75rem, 3vw + 0.75rem, 2.85rem);
+  --text-h2: clamp(1.45rem, 2.1vw + 0.65rem, 2.2rem);
+  --text-h3: clamp(1.15rem, 1.2vw + 0.6rem, 1.4rem);
+  --text-body-lg: clamp(0.975rem, 0.35vw + 0.88rem, 1.1rem);
+  --text-body: clamp(0.925rem, 0.2vw + 0.85rem, 1rem);
+
+  /* Compact, Balanced Layout & Spacing */
+  --section-py: clamp(1.75rem, 3vw, 2.75rem);
+  --container-max: 1360px;
+  --transition-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}

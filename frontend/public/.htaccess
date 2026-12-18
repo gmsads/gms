@@ -1,0 +1,50 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Redirect old GMS-Main-main service & page URLs with HTTP 301 (preserving query strings via QSA)
+  RewriteRule ^services?/atl/?$ /products/atl [R=301,L,QSA]
+  RewriteRule ^services?/btl/?$ /products/btl [R=301,L,QSA]
+  RewriteRule ^services?/digital/?$ /products/digital [R=301,L,QSA]
+  RewriteRule ^services?/webdev/?$ /products/web [R=301,L,QSA]
+  RewriteRule ^services?/designing/?$ /products/design [R=301,L,QSA]
+  RewriteRule ^services?/printing/?$ /products/printing [R=301,L,QSA]
+  RewriteRule ^about/?$ /about-us [R=301,L,QSA]
+  RewriteRule ^contact/?$ /contact-us [R=301,L,QSA]
+  RewriteRule ^clientele/?$ /testimonials [R=301,L,QSA]
+  RewriteRule ^our-work/?$ /portfolio [R=301,L,QSA]
+
+  # Redirect legacy .html & policy aliases to clean SEO URLs
+  RewriteRule ^index\.html$ / [R=301,L,QSA]
+  RewriteRule ^profile\.html$ /about-us [R=301,L,QSA]
+  RewriteRule ^products-services\.html$ /products [R=301,L,QSA]
+  RewriteRule ^photos\.html$ /portfolio [R=301,L,QSA]
+  RewriteRule ^gallery\.html$ /portfolio [R=301,L,QSA]
+  RewriteRule ^testimonial\.html$ /testimonials [R=301,L,QSA]
+  RewriteRule ^enquiry\.html$ /contact-us [R=301,L,QSA]
+  RewriteRule ^privacy\.html$ /privacy [R=301,L,QSA]
+  RewriteRule ^privacy-policy/?$ /privacy [R=301,L,QSA]
+  RewriteRule ^terms\.html$ /terms [R=301,L,QSA]
+  RewriteRule ^terms-and-conditions/?$ /terms [R=301,L,QSA]
+
+  # Serve existing files or pre-rendered directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Fallback to index.html for SPA client-side routing
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+</IfModule>

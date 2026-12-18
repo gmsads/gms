@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /cgi/
+
+Sitemap: https://globalmarketingsolutions.in/sitemap.xml

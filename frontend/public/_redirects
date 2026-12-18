@@ -1,0 +1,37 @@
+# Server-level HTTP 301 Permanent Redirects for GMS Website Migration (Netlify)
+# Preserves query strings automatically and avoids redirect chains/loops
+
+# Old GMS-Main-main service routes -> New canonical product/service routes
+/services/atl       /products/atl       301!
+/service/atl        /products/atl       301!
+/services/btl       /products/btl       301!
+/service/btl        /products/btl       301!
+/services/digital   /products/digital   301!
+/service/digital    /products/digital   301!
+/services/webdev    /products/web       301!
+/service/webdev     /products/web       301!
+/services/designing /products/design    301!
+/service/designing  /products/design    301!
+/services/printing  /products/printing  301!
+/service/printing   /products/printing  301!
+
+# Old GMS-Main-main page routes -> New canonical page routes
+/about              /about-us           301!
+/contact            /contact-us         301!
+/clientele          /testimonials       301!
+/our-work           /portfolio          301!
+
+# Legacy .html & policy aliases -> Clean canonical URLs
+/profile.html              /about-us     301!
+/products-services.html    /products     301!
+/photos.html               /portfolio    301!
+/gallery.html              /portfolio    301!
+/testimonial.html          /testimonials 301!
+/enquiry.html              /contact-us   301!
+/privacy.html              /privacy      301!
+/privacy-policy            /privacy      301!
+/terms.html                /terms        301!
+/terms-and-conditions      /terms        301!
+
+# SPA fallback so direct React route navigation and browser refresh never 404
+/*                  /index.html         200
