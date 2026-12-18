@@ -110,12 +110,13 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start Server
-app.listen(PORT, () => {
-  console.log(`=======================================================`);
-  console.log(` GMS Backend Server running on http://localhost:${PORT}`);
-  console.log(` Blog API available at http://localhost:${PORT}/api/blogs`);
-  console.log(` Admin API available at http://localhost:${PORT}/api/admin`);
-  console.log(` Upload API available at http://localhost:${PORT}/api/upload`);
-  console.log(`=======================================================`);
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log('=======================================================');
+  console.log(`GMS Backend Server running on port ${PORT}`);
+  console.log(`Health API: /api/health`);
+  console.log(`Blog API: /api/blogs`);
+  console.log(`Admin API: /api/admin`);
+  console.log(`Upload API: /api/upload`);
+  console.log('=======================================================');
 });
