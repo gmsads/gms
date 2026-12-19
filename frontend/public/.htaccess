@@ -32,6 +32,8 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
+  # Never rewrite /api requests to index.html (allow Hostinger/LiteSpeed Node.js backend to handle /api/*)
+  RewriteCond %{REQUEST_URI} !^/api/
   # Fallback to index.html for SPA client-side routing
   RewriteRule ^ index.html [L]
 </IfModule>
