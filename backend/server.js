@@ -157,18 +157,36 @@ const KNOWN_SPA_PATTERNS = [
 ];
 
 // Serve built React Frontend on the same domain for local & Hostinger Full-Stack MERN
-const frontendCandidates = [
-  process.env.FRONTEND_DIST_PATH,
-  path.resolve(__dirname, '../frontend/dist'),
-  path.resolve(__dirname, 'frontend/dist'),
-  path.resolve(__dirname, 'dist'),
-  path.resolve(__dirname, '../../../public_html'),
-  path.resolve(__dirname, '../../public_html')
-].filter(Boolean);
+function resolveFrontendDistPath() {
+  const candidates = [
+    process.env.FRONTEND_DIST_PATH,
+    path.resolve(__dirname, '../frontend/dist'),
+    path.resolve(__dirname, 'frontend/dist'),
+    path.resolve(__dirname, 'dist'),
+    path.resolve(process.cwd(), '../frontend/dist'),
+    path.resolve(process.cwd(), 'frontend/dist'),
+    path.resolve(process.cwd(), 'dist')
+  ].filter(Boolean);
 
-const frontendDistPath =
-  frontendCandidates.find((p) => fs.existsSync(path.join(p, 'index.html'))) ||
-  path.resolve(__dirname, '../frontend/dist');
+  // Also walk up from both __dirname and process.cwd() to locate Hostinger's public_html
+  for (const startDir of [__dirname, process.cwd()]) {
+    let dir = path.resolve(startDir);
+    for (let i = 0; i < 6; i++) {
+      candidates.push(path.join(dir, 'public_html'));
+      candidates.push(path.join(dir, 'frontend', 'dist'));
+      const parent = path.dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+    }
+  }
+
+  return (
+    candidates.find((p) => fs.existsSync(path.join(p, 'index.html'))) ||
+    path.resolve(__dirname, '../frontend/dist')
+  );
+}
+
+const frontendDistPath = resolveFrontendDistPath();
 
 if (fs.existsSync(path.join(frontendDistPath, 'index.html'))) {
   console.log(`[Frontend Ready] Serving React frontend from ${frontendDistPath}`);
