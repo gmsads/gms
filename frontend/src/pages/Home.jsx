@@ -761,9 +761,9 @@ export default function Home() {
             </motion.span>
 
             <motion.h1
-              initial={{ opacity: 0, y: 22, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.75, delay: 0.18, ease: EASE_CINEMA }}
+              initial={{ opacity: 1, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EASE_CINEMA }}
               className="mb-3 font-heading font-extrabold text-white text-[28px] leading-[34px] sm:text-[40px] sm:leading-[46px] lg:text-[44px] lg:leading-[52px]"
             >
               Make Your Brand Impossible to Ignore
@@ -809,12 +809,16 @@ export default function Home() {
                     type="button"
                     onClick={() => setHeroSlide(idx)}
                     aria-label={`Slide ${idx + 1}`}
-                    className={`mx-1.5 h-[11px] rounded-full transition-all duration-300 ${
-                      heroSlide === idx
-                        ? 'w-6 bg-amber-300 border border-amber-300'
-                        : 'w-[11px] border border-white bg-transparent'
-                    }`}
-                  />
+                    className="inline-flex items-center justify-center min-w-[32px] min-h-[36px] px-1"
+                  >
+                    <span
+                      className={`block h-[11px] rounded-full transition-all duration-300 ${
+                        heroSlide === idx
+                          ? 'w-6 bg-amber-300 border border-amber-300'
+                          : 'w-[11px] border border-white bg-transparent'
+                      }`}
+                    />
+                  </button>
                 ))}
 
                 <button
@@ -1209,7 +1213,10 @@ export default function Home() {
                             <img
                               src={item.primaryImage}
                               alt={item.name}
+                              width="48"
+                              height="40"
                               loading="lazy"
+                              decoding="async"
                               className="w-12 h-10 rounded-lg object-cover border border-border/70 shrink-0 bg-white"
                             />
 
@@ -1291,7 +1298,10 @@ export default function Home() {
                         <img
                           src={item.primaryImage}
                           alt={item.name}
+                          width="600"
+                          height="450"
                           loading="lazy"
+                          decoding="async"
                           className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ${
                             isExpanded ? 'scale-105' : 'scale-110 brightness-75'
                           }`}
@@ -1383,7 +1393,10 @@ export default function Home() {
                       <img
                         src={item.primaryImage}
                         alt={item.name}
+                        width="400"
+                        height="300"
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545] via-[#0B2545]/45 to-transparent" />
@@ -1620,7 +1633,10 @@ export default function Home() {
                       <img
                         src={client.image}
                         alt={client.name}
+                        width="160"
+                        height="80"
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                       />
                       <span className="absolute top-1.5 right-1.5 w-6 h-6 rounded bg-[#0B2545]/80 text-amber-300 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">

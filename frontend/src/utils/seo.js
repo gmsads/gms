@@ -53,7 +53,7 @@ export function getGlobalSchemas() {
 
   const localBusinessSchema = {
     '@context': 'https://schema.org',
-    '@type': 'AdvertisingAgency',
+    '@type': 'LocalBusiness',
     '@id': `${companyInfo.canonicalBase}/#localbusiness`,
     name: companyInfo.name,
     description: companyInfo.tagline,
@@ -120,29 +120,34 @@ export function getServiceSchema(product) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': `${companyInfo.canonicalBase}/products/${product.slug}#service`,
     name: product.name,
     serviceType: product.categoryName,
     description: product.description,
     image: product.images,
     url: `${companyInfo.canonicalBase}/products/${product.slug}`,
     provider: {
-      '@type': 'AdvertisingAgency',
-      name: companyInfo.name,
-      description: companyInfo.tagline,
-      url: `${companyInfo.canonicalBase}/`,
-      telephone: `+91-${companyInfo.primaryPhone}`,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: companyInfo.address.streetAddress,
-        addressLocality: companyInfo.address.locality,
-        addressRegion: companyInfo.address.region,
-        postalCode: companyInfo.address.postalCode,
-        addressCountry: companyInfo.address.country
-      }
+      '@id': `${companyInfo.canonicalBase}/#localbusiness`
     },
     areaServed: {
-      '@type': 'Place',
-      name: 'L. B. Nagar, Hyderabad, Telangana, India'
+      '@type': 'City',
+      name: 'Hyderabad'
     }
+  };
+}
+
+export function getFaqSchema(faqs = []) {
+  if (!Array.isArray(faqs) || faqs.length === 0) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer
+      }
+    }))
   };
 }

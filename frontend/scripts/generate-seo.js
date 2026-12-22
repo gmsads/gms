@@ -4,10 +4,42 @@ import { products } from '../src/data/products.js';
 import { categories } from '../src/data/categories.js';
 import { defaultBlogs } from '../src/data/blogs.js';
 import { companyInfo } from '../src/data/company.js';
-import { getGlobalSchemas, getBreadcrumbSchema, getServiceSchema } from '../src/utils/seo.js';
+import { getGlobalSchemas, getBreadcrumbSchema, getServiceSchema, getFaqSchema } from '../src/utils/seo.js';
 
 const DOMAIN = 'https://globalmarketingsolutions.in';
 const TODAY = new Date().toISOString().split('T')[0];
+
+const homeFaqs = [
+  {
+    question: 'What advertising and branding services does Global Marketing Solutions (GMS) offer in Hyderabad?',
+    answer: `Global Marketing Solutions (GMS) provides outdoor advertising, mobile van advertising, auto rickshaw branding, 3D LED and acrylic sign boards, No Parking sign boards, sky balloons, promotional canopy tents, and commercial printing services across Hyderabad and Telangana.`
+  },
+  {
+    question: 'Where is Global Marketing Solutions (GMS) located in Hyderabad?',
+    answer: `Our headquarters is located at ${companyInfo.address.full}. You can reach our sales team at ${companyInfo.phoneInternational} or ${companyInfo.secondaryPhoneInternational}.`
+  },
+  {
+    question: 'How can I request a quotation for outdoor advertising or printing services?',
+    answer: `You can request a custom quotation online through our Contact Us page at ${DOMAIN}/contact-us or call us directly at ${companyInfo.phoneInternational} with your dimensions, quantity, and campaign location.`
+  }
+];
+
+function buildProductFaqs(product) {
+  return [
+    {
+      question: `Where is ${product.name} available?`,
+      answer: `Global Marketing Solutions (GMS) delivers ${product.name} across Hyderabad, Telangana, and Andhra Pradesh from our L. B. Nagar, Hyderabad office (${companyInfo.address.full}).`
+    },
+    {
+      question: `Can ${product.name} be customized with our brand artwork and dimensions?`,
+      answer: `Yes. Every ${product.name} order under our ${product.categoryName} division is custom-produced to match your brand guidelines, dimensions, quantity, and campaign timeline.`
+    },
+    {
+      question: `How do I get an exact quote for ${product.name} in Hyderabad?`,
+      answer: `Final pricing depends on size, material specifications, quantity, and installation or campaign duration. Call ${companyInfo.phoneInternational} or submit your requirements at ${DOMAIN}/contact-us for a confirmed written quotation.`
+    }
+  ];
+}
 
 const corePages = [
   {
@@ -19,8 +51,9 @@ const corePages = [
       'Backed by 10+ years of experience and 5K+ happy customers in Hyderabad, Global Marketing Solutions (GMS) is a premier Advertising Agency & Manufacturer offering Mobile Van Advertising, Auto Rickshaw Branding, LED Sign Boards, Outdoor Hoardings, Sky Balloons & Printing Services.',
     ogImage: companyInfo.infrastructurePhotos[0].image,
     breadcrumbs: [{ label: 'Home', path: '/' }],
+    faqs: homeFaqs,
     seoHeading: 'MAKE YOUR BRAND IMPOSSIBLE TO IGNORE.',
-    seoBody: `Global Marketing Solutions (GMS) is a premier Advertising Agency and Manufacturer in Hyderabad, Telangana. Led by CEO ${companyInfo.ceo}, we offer 59 verified solutions across 26 categories including Mobile Van Advertising, Auto Rickshaw Branding, Outdoor Hoardings, 3D LED & Acrylic Sign Boards, No Parking Sign Boards, Sky Balloons, Promotional Canopy Tents, and Commercial Printing Services.`
+    seoBody: `Global Marketing Solutions (GMS) is a premier Advertising Agency and Manufacturer in Hyderabad, Telangana. Led by CEO ${companyInfo.ceo}, we offer verified advertising, signage, transit media, and printing solutions including Mobile Van Advertising, Auto Rickshaw Branding, Outdoor Hoardings, 3D LED & Acrylic Sign Boards, No Parking Sign Boards, Sky Balloons, Promotional Canopy Tents, and Commercial Printing Services.`
   },
   {
     path: '/about-us',
@@ -183,8 +216,10 @@ const productPages = products.map((product) => ({
     { label: product.name, path: `/products/${product.slug}` }
   ],
   extraSchema: getServiceSchema(product),
+  faqs: buildProductFaqs(product),
+  product,
   seoHeading: `${product.name} — ${product.categoryName} in Hyderabad`,
-  seoBody: `${product.description} Reference Price: ${product.price}. Provided by Global Marketing Solutions (GMS), Falaknama, Charminar, Hyderabad - 500053.`
+  seoBody: `${product.description} Provided by Global Marketing Solutions (GMS), ${companyInfo.address.full}.`
 }));
 
 const blogPages = defaultBlogs.map((post) => ({
@@ -240,12 +275,125 @@ if (fs.existsSync(templatePath)) {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
 
+  const navLinks = [
+    { label: 'Home', path: '/' },
+    { label: 'About Us', path: '/about-us' },
+    { label: 'Products & Services', path: '/products' },
+    { label: 'Services', path: '/services' },
+    { label: 'Our Work', path: '/portfolio' },
+    { label: 'Testimonials', path: '/testimonials' },
+    { label: 'Blog', path: '/blog' },
+    { label: 'Contact Us', path: '/contact-us' }
+  ];
+
+  const renderHeaderNav = () =>
+    `<header><nav aria-label="Primary Navigation"><a href="/">Global Marketing Solutions (GMS)</a><ul>${navLinks
+      .map((l) => `<li><a href="${l.path}">${escapeHtml(l.label)}</a></li>`)
+      .join('')}<li><a href="tel:+91${companyInfo.primaryPhone}">${escapeHtml(companyInfo.phoneInternational)}</a></li></ul></nav></header>`;
+
+  const renderBreadcrumbsHtml = (crumbs = []) => {
+    if (!crumbs || crumbs.length === 0) return '';
+    return `<nav aria-label="Breadcrumb"><ol>${crumbs
+      .map((c, idx) =>
+        idx === crumbs.length - 1
+          ? `<li aria-current="page">${escapeHtml(c.label)}</li>`
+          : `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.label)}</a></li>`
+      )
+      .join('')}</ol></nav>`;
+  };
+
+  const renderFaqsHtml = (faqs = [], heading = 'Frequently Asked Questions') => {
+    if (!faqs || faqs.length === 0) return '';
+    return `<section><h2>${escapeHtml(heading)}</h2>${faqs
+      .map((f) => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`)
+      .join('')}</section>`;
+  };
+
+  const renderPageMainSections = (page) => {
+    if (page.product) {
+      const p = page.product;
+      const featuresHtml =
+        Array.isArray(p.features) && p.features.length > 0
+          ? `<section><h2>Key Highlights &amp; Features</h2><ul>${p.features
+              .map((f) => `<li>${escapeHtml(f)}</li>`)
+              .join('')}</ul></section>`
+          : '';
+
+      const specEntries = p.specs && typeof p.specs === 'object' ? Object.entries(p.specs) : [];
+      const specsHtml = `<section><h2>Service Specifications</h2><dl><dt>Category</dt><dd><a href="/products?category=${escapeHtml(
+        p.categorySlug
+      )}">${escapeHtml(p.categoryName)}</a></dd><dt>Service Area</dt><dd>Hyderabad, Telangana &amp; Andhra Pradesh</dd><dt>Provider</dt><dd>Global Marketing Solutions (GMS), L. B. Nagar, Hyderabad</dd>${specEntries
+        .map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`)
+        .join('')}</dl></section>`;
+
+      const sameCategory = products.filter((other) => other.categorySlug === p.categorySlug && other.slug !== p.slug);
+      const fallbackRelated = products.filter((other) => other.categorySlug !== p.categorySlug && other.slug !== p.slug);
+      const related = [...sameCategory, ...fallbackRelated].slice(0, 6);
+      const relatedHtml = `<section><h2>Related ${escapeHtml(p.categoryName)} &amp; Advertising Services</h2><ul>${related
+        .map((r) => `<li><a href="/products/${escapeHtml(r.slug)}">${escapeHtml(r.name)}</a></li>`)
+        .join('')}</ul></section>`;
+
+      const ctaHtml = `<section><h2>Request a Quotation for ${escapeHtml(p.name)}</h2><p>Contact Global Marketing Solutions (GMS) at <a href="tel:+91${
+        companyInfo.primaryPhone
+      }">${escapeHtml(companyInfo.phoneInternational)}</a> or <a href="/contact-us">request a custom quote online</a>.</p></section>`;
+
+      return `${featuresHtml}${specsHtml}${renderFaqsHtml(
+        page.faqs,
+        `Frequently Asked Questions about ${p.name}`
+      )}${relatedHtml}${ctaHtml}`;
+    }
+
+    if (page.path === '/') {
+      const catHtml = `<section><h2>Advertising, Signage &amp; Printing Categories</h2><ul>${categories
+        .map((c) => `<li><a href="/products?category=${escapeHtml(c.slug)}">${escapeHtml(c.name)}</a></li>`)
+        .join('')}</ul></section>`;
+      const topProductsHtml = `<section><h2>Featured Advertising &amp; Printing Solutions</h2><ul>${products
+        .slice(0, 18)
+        .map((p) => `<li><a href="/products/${escapeHtml(p.slug)}">${escapeHtml(p.name)}</a></li>`)
+        .join('')}</ul><p><a href="/products">Explore all products and services</a></p></section>`;
+      return `${catHtml}${topProductsHtml}${renderFaqsHtml(page.faqs)}`;
+    }
+
+    if (page.path === '/products' || page.path === '/services') {
+      const catHtml = `<section><h2>Service Categories</h2><ul>${categories
+        .map((c) => `<li><a href="/products?category=${escapeHtml(c.slug)}">${escapeHtml(c.name)}</a></li>`)
+        .join('')}</ul></section>`;
+      const prodListHtml = `<section><h2>Complete Advertising &amp; Printing Directory</h2><ul>${products
+        .map((p) => `<li><a href="/products/${escapeHtml(p.slug)}">${escapeHtml(p.name)} — ${escapeHtml(p.categoryName)}</a></li>`)
+        .join('')}</ul></section>`;
+      return `${catHtml}${prodListHtml}`;
+    }
+
+    if (page.path === '/blog') {
+      const blogLinks =
+        defaultBlogs.length > 0
+          ? `<section><h2>Latest Advertising &amp; Branding Articles</h2><ul>${defaultBlogs
+              .map((b) => `<li><a href="/blog/${escapeHtml(b.slug)}">${escapeHtml(b.title)}</a></li>`)
+              .join('')}</ul></section>`
+          : '';
+      return `${blogLinks}<section><h2>Explore Our Services</h2><p>Browse our <a href="/products">advertising and printing services</a> or <a href="/contact-us">contact GMS Hyderabad</a>.</p></section>`;
+    }
+
+    return `<section><h2>Explore Global Marketing Solutions (GMS)</h2><ul><li><a href="/products">View All Advertising &amp; Printing Services</a></li><li><a href="/portfolio">View Our Work Portfolio</a></li><li><a href="/testimonials">Read Client Testimonials</a></li><li><a href="/contact-us">Contact Our Hyderabad Office</a></li></ul></section>`;
+  };
+
+  const renderFooter = () =>
+    `<footer><p><strong>${escapeHtml(companyInfo.name)} (GMS)</strong> — ${escapeHtml(
+      companyInfo.address.full
+    )}</p><p>Phone: <a href="tel:+91${companyInfo.primaryPhone}">${escapeHtml(
+      companyInfo.phoneInternational
+    )}</a> | <a href="tel:+91${companyInfo.secondaryPhone}">${escapeHtml(
+      companyInfo.secondaryPhoneInternational
+    )}</a></p><nav aria-label="Footer Navigation"><a href="/about-us">About Us</a> | <a href="/products">Products &amp; Services</a> | <a href="/portfolio">Our Work</a> | <a href="/contact-us">Contact Us</a> | <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms &amp; Conditions</a></nav></footer>`;
+
   allPages.forEach((page) => {
     const canonicalUrl = `${DOMAIN}${page.path === '/' ? '/' : page.path}`;
     const schemas = [...getGlobalSchemas()];
     const bc = getBreadcrumbSchema(page.breadcrumbs);
     if (bc) schemas.push(bc);
     if (page.extraSchema) schemas.push(page.extraSchema);
+    const faqSchema = getFaqSchema(page.faqs);
+    if (faqSchema) schemas.push(faqSchema);
 
     const schemaScripts = schemas
       .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
@@ -274,10 +422,13 @@ if (fs.existsSync(templatePath)) {
       .replace(/<link\s+rel="canonical"[\s\S]*?\/>/, '')
       .replace('</head>', `${headInjection}\n  </head>`);
 
-    // Inject semantic noscript/crawler fallback inside root so search engines without JS still index rich content
-    const seoFallback = `<div id="root"><div class="sr-only"><h1>${escapeHtml(
-      page.seoHeading
-    )}</h1><p>${escapeHtml(page.seoBody)}</p></div></div>`;
+    // Pre-render semantic visible HTML with native <a> links, breadcrumbs, specs, and FAQs inside #root.
+    // React's createRoot(root).render(<App />) replaces this cleanly on mount with zero visual UI change.
+    const seoFallback = `<div id="root">${renderHeaderNav()}${renderBreadcrumbsHtml(
+      page.breadcrumbs
+    )}<main><article><h1>${escapeHtml(page.seoHeading)}</h1><p>${escapeHtml(
+      page.seoBody
+    )}</p>${renderPageMainSections(page)}</article></main>${renderFooter()}</div>`;
     pageHtml = pageHtml.replace('<div id="root"></div>', seoFallback);
 
     const targetFile =

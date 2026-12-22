@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
@@ -1228,7 +1229,7 @@ function ThreeViewport({
     <div
       ref={containerRef}
       className={`w-full ${
-        tall ? 'h-[420px] sm:h-[520px]' : 'aspect-[4/3]'
+        tall ? 'h-[280px] sm:h-[380px] lg:h-[460px] xl:h-[520px]' : 'aspect-[4/3]'
       } cursor-grab active:cursor-grabbing select-none`}
     />
   );
@@ -1247,6 +1248,21 @@ export default function Product3DPreview({ product }) {
   const [fullscreen, setFullscreen] = useState(false);
 
   const canvasRef = useRef(null);
+
+  // Lock page scroll & allow Escape to close when Fullscreen 3D Studio is open
+  useEffect(() => {
+    if (!fullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [fullscreen]);
 
   // Reset state if navigating to another product
   useEffect(() => {
@@ -1524,40 +1540,53 @@ export default function Product3DPreview({ product }) {
         </div>
       </div>
 
-      {/* FULLSCREEN 3D CUSTOMIZER MODAL */}
-      {fullscreen && (
-        <div className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="w-full max-w-6xl bg-white rounded-2xl border border-border shadow-2xl overflow-hidden my-auto">
-            <div className="bg-gms-dark-gradient text-white px-5 py-3.5 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-300" />
-                <div>
-                  <p className="text-[10px] font-heading font-black uppercase tracking-widest text-amber-300">
-                    Interactive 3D Design Studio
-                  </p>
-                  <h3 className="font-heading text-sm sm:text-base font-extrabold text-white">
-                    {product?.name}
-                  </h3>
+      {/* FULLSCREEN 3D CUSTOMIZER MODAL (Portaled to document.body so Navbar/Cards never overlap) */}
+      {fullscreen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5"
+            onClick={() => setFullscreen(false)}
+          >
+            <div
+              className="w-full max-w-6xl max-h-[92dvh] flex flex-col bg-white rounded-xl sm:rounded-2xl border border-border shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Always-Visible Compact Header */}
+              <div className="bg-gms-dark-gradient text-white px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-3 shrink-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-heading font-black uppercase tracking-widest text-amber-300 truncate">
+                      Interactive 3D Design Studio
+                    </p>
+                    <h3 className="font-heading text-sm sm:text-base font-extrabold text-white truncate">
+                      {product?.name}
+                    </h3>
+                  </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setFullscreen(false)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-heading font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 shrink-0"
+                >
+                  <Minimize2 className="w-3.5 h-3.5" />
+                  <span>Close Studio</span>
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setFullscreen(false)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-heading font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15"
-              >
-                <Minimize2 className="w-3.5 h-3.5" />
-                <span>Close Studio</span>
-              </button>
+              {/* Scrollable Responsive Body (Stacks cleanly on Mobile, 2-Column on Laptop/Desktop) */}
+              <div className="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-5 lg:p-6">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+                  <div className="lg:col-span-7">{renderViewportCard(true)}</div>
+                  <div className="lg:col-span-5">{renderControls(true)}</div>
+                </div>
+              </div>
             </div>
-
-            <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-              <div className="lg:col-span-7">{renderViewportCard(true)}</div>
-              <div className="lg:col-span-5">{renderControls(true)}</div>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

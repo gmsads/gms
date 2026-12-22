@@ -13,7 +13,7 @@ export default function FloatingActions() {
       {/* Sticky Right-Center Floating Social Media Bar on All Pages */}
       <div
         aria-label="Global Marketing Solutions Official Social Media Links"
-        className="fixed right-2 sm:right-3 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-1.5 p-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-border shadow-editorial"
+        className="fixed right-2 sm:right-3 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2 sm:gap-1.5 p-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-border shadow-editorial"
       >
         {GMS_SOCIAL_ITEMS.map((item) => (
           <a
@@ -24,7 +24,7 @@ export default function FloatingActions() {
             aria-label={`Global Marketing Solutions on ${item.label}`}
             title={item.label}
             style={item.style}
-            className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-white flex items-center justify-center shadow-sm hover:scale-110 transition-transform"
+            className="w-8 h-8 rounded-lg text-white flex items-center justify-center shadow-sm hover:scale-110 transition-transform"
           >
             {item.svg}
           </a>
@@ -52,7 +52,7 @@ export default function FloatingActions() {
       <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-gms-gradient border-t border-amber-300/40 grid grid-cols-3 divide-x divide-white/15 shadow-editorial-lg">
         <a
           href={companyInfo.phoneHref}
-          className="py-2.5 px-2 flex flex-col items-center justify-center gap-0.5 text-white active:bg-secondary"
+          className="min-h-[48px] py-2.5 px-2 flex flex-col items-center justify-center gap-0.5 text-white active:bg-secondary"
         >
           <Phone className="w-4 h-4 text-amber-300" />
           <span className="text-[10px] font-heading font-bold uppercase tracking-wider">
@@ -63,7 +63,7 @@ export default function FloatingActions() {
           href={buildWhatsAppLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-2.5 px-2 flex flex-col items-center justify-center gap-0.5 text-white active:bg-secondary"
+          className="min-h-[48px] py-2.5 px-2 flex flex-col items-center justify-center gap-0.5 text-white active:bg-secondary"
         >
           <MessageCircle className="w-4 h-4 text-amber-300" />
           <span className="text-[10px] font-heading font-bold uppercase tracking-wider">
@@ -73,7 +73,7 @@ export default function FloatingActions() {
         <button
           type="button"
           onClick={() => openEnquiryModal()}
-          className="py-2.5 px-2 flex flex-col items-center justify-center gap-0.5 bg-gold-gradient text-[#0B2545] active:opacity-90"
+          className="min-h-[48px] py-2.5 px-2 flex flex-col items-center justify-center gap-0.5 bg-gold-gradient text-[#0B2545] active:opacity-90"
         >
           <MessageSquareQuote className="w-4 h-4" />
           <span className="text-[10px] font-heading font-extrabold uppercase tracking-wider">

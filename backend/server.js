@@ -118,26 +118,68 @@ const LEGACY_301_MAP = {
 
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+
+  // Enforce canonical non-www host via HTTP 301 (preserves path & query string)
+  const host = (req.headers.host || '').toLowerCase();
+  if (host === 'www.globalmarketingsolutions.in') {
+    return res.redirect(301, `https://globalmarketingsolutions.in${req.originalUrl}`);
+  }
+
+  const qsIndex = req.originalUrl.indexOf('?');
+  const qs = qsIndex !== -1 ? req.originalUrl.slice(qsIndex) : '';
   const normalizedPath = req.path.length > 1 ? req.path.replace(/\/+$/, '').toLowerCase() : '/';
   const target = LEGACY_301_MAP[normalizedPath];
   if (target) {
-    const qsIndex = req.originalUrl.indexOf('?');
-    const qs = qsIndex !== -1 ? req.originalUrl.slice(qsIndex) : '';
     return res.redirect(301, `${target}${qs}`);
+  }
+
+  // Enforce canonical no-trailing-slash URLs via HTTP 301 (e.g. /services/ -> /services)
+  if (req.path.length > 1 && req.path.endsWith('/')) {
+    const cleanPath = req.path.replace(/\/+$/, '');
+    return res.redirect(301, `${cleanPath}${qs}`);
   }
   next();
 });
 
+// Known SPA route prefixes (unknown URLs return genuine HTTP 404 instead of Soft 404)
+const KNOWN_SPA_PATTERNS = [
+  /^\/$/,
+  /^\/about-us\/?$/i,
+  /^\/products(\/[^/]+)?\/?$/i,
+  /^\/services\/?$/i,
+  /^\/portfolio\/?$/i,
+  /^\/testimonials\/?$/i,
+  /^\/blog(\/[^/]+)?\/?$/i,
+  /^\/contact-us\/?$/i,
+  /^\/privacy\/?$/i,
+  /^\/terms\/?$/i,
+  /^\/admin(\/blogs)?\/?$/i
+];
+
 // Serve built React Frontend (frontend/dist) on the same domain for Hostinger Full-Stack MERN
 const frontendDistPath = path.resolve(__dirname, '../frontend/dist');
 if (fs.existsSync(path.join(frontendDistPath, 'index.html'))) {
-  app.use(express.static(frontendDistPath));
+  console.log(`[Frontend Ready] Serving React frontend from ${frontendDistPath}`);
+  app.use(express.static(frontendDistPath, { redirect: false }));
 
-  // SPA fallback for direct navigation & refresh on React routes (e.g., /admin, /blog/:slug)
+  // SPA fallback: serve pre-rendered route HTML (200), known SPA routes (200), or genuine HTTP 404 for unknown URLs
   app.get('*', (req, res) => {
+    const cleanRel = req.path.replace(/^\/+|\/+$/g, '');
+    if (cleanRel && !cleanRel.includes('..')) {
+      const prerenderedFile = path.join(frontendDistPath, cleanRel, 'index.html');
+      if (fs.existsSync(prerenderedFile)) {
+        return res.status(200).sendFile(prerenderedFile);
+      }
+    }
+
+    const isKnown = KNOWN_SPA_PATTERNS.some((rx) => rx.test(req.path));
+    if (!isKnown) {
+      return res.status(404).sendFile(path.join(frontendDistPath, 'index.html'));
+    }
     res.sendFile(path.join(frontendDistPath, 'index.html'));
   });
 } else {
+  console.log(`[Backend Only] frontend/dist not found at ${frontendDistPath}`);
   app.get('/', (req, res) => {
     res.json({
       message: 'Global Marketing Solutions (GMS) MERN Backend is running',

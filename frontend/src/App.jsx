@@ -23,6 +23,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
   return (
@@ -81,7 +82,7 @@ export default function App() {
                 <Route path="/gallery.html" element={<Navigate to="/portfolio" replace />} />
                 <Route path="/testimonial.html" element={<Navigate to="/testimonials" replace />} />
                 <Route path="/enquiry.html" element={<Navigate to="/contact-us" replace />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
           </PageTransition>

@@ -2,6 +2,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Redirect www to canonical non-www with HTTP 301 (preserving path & query string)
+  RewriteCond %{HTTP_HOST} ^www\.globalmarketingsolutions\.in$ [NC]
+  RewriteRule ^(.*)$ https://globalmarketingsolutions.in/$1 [R=301,L,QSA]
+
   # Redirect old GMS-Main-main service & page URLs with HTTP 301 (preserving query strings via QSA)
   RewriteRule ^services?/atl/?$ /products/atl [R=301,L,QSA]
   RewriteRule ^services?/btl/?$ /products/btl [R=301,L,QSA]
