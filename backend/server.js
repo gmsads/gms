@@ -156,8 +156,20 @@ const KNOWN_SPA_PATTERNS = [
   /^\/admin(\/blogs)?\/?$/i
 ];
 
-// Serve built React Frontend (frontend/dist) on the same domain for Hostinger Full-Stack MERN
-const frontendDistPath = path.resolve(__dirname, '../frontend/dist');
+// Serve built React Frontend on the same domain for local & Hostinger Full-Stack MERN
+const frontendCandidates = [
+  process.env.FRONTEND_DIST_PATH,
+  path.resolve(__dirname, '../frontend/dist'),
+  path.resolve(__dirname, 'frontend/dist'),
+  path.resolve(__dirname, 'dist'),
+  path.resolve(__dirname, '../../../public_html'),
+  path.resolve(__dirname, '../../public_html')
+].filter(Boolean);
+
+const frontendDistPath =
+  frontendCandidates.find((p) => fs.existsSync(path.join(p, 'index.html'))) ||
+  path.resolve(__dirname, '../frontend/dist');
+
 if (fs.existsSync(path.join(frontendDistPath, 'index.html'))) {
   console.log(`[Frontend Ready] Serving React frontend from ${frontendDistPath}`);
   app.use(express.static(frontendDistPath, { redirect: false }));
