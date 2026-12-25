@@ -30,6 +30,18 @@
   RewriteRule ^privacy-policy/?$ /privacy [R=301,L,QSA]
   RewriteRule ^terms\.html$ /terms [R=301,L,QSA]
   RewriteRule ^terms-and-conditions/?$ /terms [R=301,L,QSA]
+
+  # Let Node.js (Passenger) handle all /api/* and /uploads/* requests
+  RewriteCond %{REQUEST_URI} ^/(api|uploads)(/|$)
+  RewriteRule ^ - [L]
+
+  # Serve existing static files or pre-rendered directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Serve React SPA index.html for dynamic client routes (like /admin, dynamic /blog/*, /products/*)
+  RewriteRule ^(admin|blog|products)(/.*)?$ index.html [L]
 </IfModule>
 
 <IfModule mod_deflate.c>

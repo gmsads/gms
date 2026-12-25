@@ -1,8 +1,8 @@
 import { companyInfo } from '../data/company';
 
-// Connected Google Apps Script Web App URL for "GMS Website Leads" Google Sheet
+// Connected Website Leads Webhook URL
 export const GOOGLE_SHEET_WEB_APP_URL =
-  'https://script.google.com/macros/s/AKfycbyWNxBCE1z3qpKDrqQKjhyYtBbdm8grUo3iPRsDHvb9luOAU5YZC88I0Q83J5epmzBi7A/exec';
+  'https://api.globalmarketingsolutions.in/api/webhooks/leads/website/dccb86a26edc3054c5bef7990f347615e12a9ed5';
 
 /**
  * Generates a pre-populated WhatsApp Business click-to-chat URL
@@ -56,12 +56,13 @@ export async function submitEnquiryLead(formData) {
 
   let backendSubmitted = false;
 
+  const sourcePage = typeof window !== 'undefined' ? window.location.pathname : '/';
+
   // Save enquiry to MongoDB backend for Admin Dashboard tracking
   try {
     const rawApiBase =
       (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) || '';
     const apiBase = String(rawApiBase).trim().replace(/\/+$/, '');
-    const sourcePage = typeof window !== 'undefined' ? window.location.pathname : '/';
     const dbRes = await fetch(`${apiBase}/api/enquiries`, {
       method: 'POST',
       headers: {
@@ -76,17 +77,24 @@ export async function submitEnquiryLead(formData) {
       backendSubmitted = true;
     }
   } catch {
-    // non-blocking — Google Sheet submission continues below
+    // non-blocking — webhook submission continues below
   }
 
   try {
-    // Use text/plain so browsers send a simple POST without CORS preflight while Apps Script still receives JSON in e.postData.contents
     const response = await fetch(GOOGLE_SHEET_WEB_APP_URL, {
       method: 'POST',
       headers: {
-        'Content-Type': 'text/plain;charset=utf-8'
+        'Content-Type': 'application/json'
       },
-      body: JSON.stringify(sheetPayload)
+      body: JSON.stringify({
+        ...sheetPayload,
+        name: sheetPayload.fullName,
+        phone: sheetPayload.mobile,
+        company: sheetPayload.companyName,
+        service: sheetPayload.productService,
+        message: sheetPayload.description,
+        sourcePage
+      })
     });
 
     if (response.ok) {
