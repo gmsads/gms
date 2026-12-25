@@ -4,6 +4,10 @@ import { requireAdminAuth } from '../middleware/adminAuth.js';
 
 const router = express.Router();
 
+const LEADS_WEBHOOK_URL =
+  process.env.LEADS_WEBHOOK_URL ||
+  'https://api.globalmarketingsolutions.in/api/webhooks/leads/website/dccb86a26edc3054c5bef7990f347615e12a9ed5';
+
 // @desc    Submit a new quotation / contact enquiry (Public)
 // @route   POST /api/enquiries
 // @access  Public
@@ -38,9 +42,41 @@ router.post('/', async (req, res) => {
       sourcePage: sourcePage ? String(sourcePage).trim() : '/'
     });
 
+    // Forward lead server-to-server to CRM webhook (avoids browser CORS restrictions)
+    let webhookForwarded = false;
+    try {
+      const webhookPayload = {
+        referenceId: created.referenceId,
+        fullName: created.fullName,
+        name: created.fullName,
+        mobile: created.mobile,
+        phone: created.mobile,
+        email: created.email,
+        companyName: created.companyName,
+        company: created.companyName,
+        productService: created.productService,
+        service: created.productService,
+        description: created.description,
+        message: created.description,
+        sourcePage: created.sourcePage
+      };
+      const whRes = await fetch(LEADS_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(webhookPayload)
+      });
+      webhookForwarded = whRes.ok;
+      if (!whRes.ok) {
+        console.error(`[Leads Webhook] HTTP ${whRes.status} from ${LEADS_WEBHOOK_URL}`);
+      }
+    } catch (whErr) {
+      console.error('[Leads Webhook Error]', whErr.message);
+    }
+
     res.status(201).json({
       success: true,
       message: 'Enquiry recorded successfully.',
+      webhookForwarded,
       data: created
     });
   } catch (error) {

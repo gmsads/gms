@@ -55,10 +55,11 @@ export async function submitEnquiryLead(formData) {
   };
 
   let backendSubmitted = false;
+  let webhookForwarded = false;
 
   const sourcePage = typeof window !== 'undefined' ? window.location.pathname : '/';
 
-  // Save enquiry to MongoDB backend for Admin Dashboard tracking
+  // Save enquiry to MongoDB backend (which also forwards server-to-server to the Leads Webhook without CORS issues)
   try {
     const rawApiBase =
       (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) || '';
@@ -75,33 +76,42 @@ export async function submitEnquiryLead(formData) {
     });
     if (dbRes.ok) {
       backendSubmitted = true;
+      try {
+        const dbData = await dbRes.json();
+        webhookForwarded = Boolean(dbData?.webhookForwarded);
+      } catch {
+        // ignore JSON parse errors
+      }
     }
   } catch {
-    // non-blocking — webhook submission continues below
+    // non-blocking — fallback below if backend is unreachable
   }
 
-  try {
-    const response = await fetch(GOOGLE_SHEET_WEB_APP_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        ...sheetPayload,
-        name: sheetPayload.fullName,
-        phone: sheetPayload.mobile,
-        company: sheetPayload.companyName,
-        service: sheetPayload.productService,
-        message: sheetPayload.description,
-        sourcePage
-      })
-    });
+  // Only call webhook directly from browser if backend did not already handle it (e.g. local frontend-only dev)
+  if (!backendSubmitted && !webhookForwarded) {
+    try {
+      const response = await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          ...sheetPayload,
+          name: sheetPayload.fullName,
+          phone: sheetPayload.mobile,
+          company: sheetPayload.companyName,
+          service: sheetPayload.productService,
+          message: sheetPayload.description,
+          sourcePage
+        })
+      });
 
-    if (response.ok) {
-      backendSubmitted = true;
+      if (response.ok) {
+        backendSubmitted = true;
+      }
+    } catch {
+      // keep backendSubmitted state as-is
     }
-  } catch {
-    // keep backendSubmitted true if MongoDB succeeded
   }
 
   // Persist locally in browser storage as a backup log
