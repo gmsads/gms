@@ -8,7 +8,8 @@ export const portfolioCategories = [
   { id: 'branding', label: 'Transit & Vehicle Branding' },
   { id: 'signage', label: 'Signage & LED Boards' },
   { id: 'printing', label: 'Commercial Printing' },
-  { id: 'promotional', label: 'Promotional Campaigns' }
+  { id: 'promotional', label: 'Promotional Campaigns' },
+  { id: 'web-development', label: 'Web Development' }
 ];
 
 export const portfolioItems = [
@@ -125,55 +126,55 @@ export const portfolioItems = [
   },
   {
     id: 'client-awasa',
-    title: 'Awasa — Brand Identity & Campaign Collateral',
-    category: 'printing',
-    categoryLabel: 'Commercial Printing',
-    format: 'Brand Collateral & Outdoor Creatives',
+    title: 'Awasa — Website Design & Web Development',
+    category: 'web-development',
+    categoryLabel: 'Web Development',
+    format: 'Website Design & Development',
     location: 'Hyderabad, Telangana',
     image: '/images/clients/Awasa/a1.png',
-    productSlug: 'brochure-printing-service',
-    description: 'Visual branding and promotional campaign series executed by GMS for Awasa across print and outdoor touchpoints.',
+    productSlug: 'web',
+    description: 'Custom website design and web development project executed by GMS for Awasa.',
     gallery: [
-      { image: '/images/clients/Awasa/a1.png', caption: 'Awasa Campaign Visual 1' },
-      { image: '/images/clients/Awasa/a2.png', caption: 'Awasa Campaign Visual 2' },
-      { image: '/images/clients/Awasa/a3.png', caption: 'Awasa Campaign Visual 3' },
-      { image: '/images/clients/Awasa/a4.png', caption: 'Awasa Campaign Visual 4' },
-      { image: '/images/clients/Awasa/a5.png', caption: 'Awasa Campaign Visual 5' }
+      { image: '/images/clients/Awasa/a1.png', caption: 'Awasa Website Showcase 1' },
+      { image: '/images/clients/Awasa/a2.png', caption: 'Awasa Website Showcase 2' },
+      { image: '/images/clients/Awasa/a3.png', caption: 'Awasa Website Showcase 3' },
+      { image: '/images/clients/Awasa/a4.png', caption: 'Awasa Website Showcase 4' },
+      { image: '/images/clients/Awasa/a5.png', caption: 'Awasa Website Showcase 5' }
     ]
   },
   {
     id: 'client-laadly',
-    title: 'Laadly — Full Branding & Promotional Suite',
-    category: 'promotional',
-    categoryLabel: 'Promotional Campaigns',
-    format: 'Campaign Creatives & Print Media',
+    title: 'Laadly — Website Design & Web Development',
+    category: 'web-development',
+    categoryLabel: 'Web Development',
+    format: 'Website Design & Development',
     location: 'Hyderabad, Telangana',
     image: '/images/clients/Laadly/l1.png',
-    productSlug: 'poster-printing-service',
-    description: 'Multi-channel promotional branding and marketing deliverables created by GMS for Laadly.',
+    productSlug: 'web',
+    description: 'Custom website design and web development project created by GMS for Laadly.',
     gallery: [
-      { image: '/images/clients/Laadly/l1.png', caption: 'Laadly Campaign Showcase 1' },
-      { image: '/images/clients/Laadly/l2.png', caption: 'Laadly Campaign Showcase 2' },
-      { image: '/images/clients/Laadly/l3.png', caption: 'Laadly Campaign Showcase 3' },
-      { image: '/images/clients/Laadly/l4.png', caption: 'Laadly Campaign Showcase 4' },
-      { image: '/images/clients/Laadly/l5.png', caption: 'Laadly Campaign Showcase 5' }
+      { image: '/images/clients/Laadly/l1.png', caption: 'Laadly Website Showcase 1' },
+      { image: '/images/clients/Laadly/l2.png', caption: 'Laadly Website Showcase 2' },
+      { image: '/images/clients/Laadly/l3.png', caption: 'Laadly Website Showcase 3' },
+      { image: '/images/clients/Laadly/l4.png', caption: 'Laadly Website Showcase 4' },
+      { image: '/images/clients/Laadly/l5.png', caption: 'Laadly Website Showcase 5' }
     ]
   },
   {
     id: 'client-teakit',
-    title: 'Teakit — Café Branding & Print Showcase',
-    category: 'printing',
-    categoryLabel: 'Commercial Printing',
-    format: 'Brand Packaging & Promotional Print',
+    title: 'Teakit — Website Design & Web Development',
+    category: 'web-development',
+    categoryLabel: 'Web Development',
+    format: 'Website Design & Development',
     location: 'Hyderabad, Telangana',
     image: '/images/clients/Teakit/1.png',
-    productSlug: 'flyers-printing-service',
-    description: 'Complete visual branding and promotional print campaign executed for Teakit.',
+    productSlug: 'web',
+    description: 'Custom website design and web development project executed by GMS for Teakit.',
     gallery: [
-      { image: '/images/clients/Teakit/1.png', caption: 'Teakit Branding Execution 1' },
-      { image: '/images/clients/Teakit/2.png', caption: 'Teakit Branding Execution 2' },
-      { image: '/images/clients/Teakit/3.png', caption: 'Teakit Branding Execution 3' },
-      { image: '/images/clients/Teakit/4.png', caption: 'Teakit Branding Execution 4' }
+      { image: '/images/clients/Teakit/1.png', caption: 'Teakit Website Showcase 1' },
+      { image: '/images/clients/Teakit/2.png', caption: 'Teakit Website Showcase 2' },
+      { image: '/images/clients/Teakit/3.png', caption: 'Teakit Website Showcase 3' },
+      { image: '/images/clients/Teakit/4.png', caption: 'Teakit Website Showcase 4' }
     ]
   },
   {
@@ -194,19 +195,19 @@ export const portfolioItems = [
   },
   {
     id: 'client-kva',
-    title: 'KVA — Institutional Branding & Signage',
-    category: 'signage',
-    categoryLabel: 'Signage & LED Boards',
-    format: 'Outdoor Signage & Campus Branding',
+    title: 'KVA — Website Design & Web Development',
+    category: 'web-development',
+    categoryLabel: 'Web Development',
+    format: 'Website Design & Development',
     location: 'Hyderabad, Telangana',
     image: '/images/clients/KVA/kva1.jpeg',
-    productSlug: 'customised-flex-board',
-    description: 'Complete campus signage, outdoor banners, and admission promotion visuals executed for KVA.',
+    productSlug: 'web',
+    description: 'Custom institutional website design and web development project executed by GMS for KVA.',
     gallery: [
-      { image: '/images/clients/KVA/kva1.jpeg', caption: 'KVA Branding Execution 1' },
-      { image: '/images/clients/KVA/kva2.jpeg', caption: 'KVA Branding Execution 2' },
-      { image: '/images/clients/KVA/kva3.jpeg', caption: 'KVA Branding Execution 3' },
-      { image: '/images/clients/KVA/kva4.jpeg', caption: 'KVA Branding Execution 4' }
+      { image: '/images/clients/KVA/kva1.jpeg', caption: 'KVA Website Showcase 1' },
+      { image: '/images/clients/KVA/kva2.jpeg', caption: 'KVA Website Showcase 2' },
+      { image: '/images/clients/KVA/kva3.jpeg', caption: 'KVA Website Showcase 3' },
+      { image: '/images/clients/KVA/kva4.jpeg', caption: 'KVA Website Showcase 4' }
     ]
   },
   {
