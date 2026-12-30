@@ -14,6 +14,8 @@ import {
   Package
 } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import ProductCard from '../components/common/ProductCard';
 import EnquiryForm from '../components/common/EnquiryForm';
@@ -178,7 +180,7 @@ function ProductsHero() {
         {/* Compact kinetic headline */}
         <h1 className="font-heading font-black text-white leading-tight tracking-tight max-w-4xl text-2xl sm:text-3xl lg:text-[38px]">
           <KineticWords
-            text="COMPLETE CATALOGUE OF"
+            text="Advertising, Signage &"
             inView={inView}
             delay={0.3}
             wordDelay={0.06}
@@ -191,11 +193,11 @@ function ProductsHero() {
               className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent italic"
               style={{ fontStyle: 'italic' }}
             >
-              ADVERTISING
+              Printing
             </motion.span>
           </span>{' '}
           <KineticWords
-            text="SOLUTIONS."
+            text="Catalogue"
             inView={inView}
             delay={0.9}
             wordDelay={0.06}
@@ -210,9 +212,27 @@ function ProductsHero() {
           className="mt-3 max-w-3xl space-y-2.5"
         >
           <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-            From high-impact mobile vans, 3D LED acrylic boards, and transit wraps to commercial printing and
-            promotional canopy tents — browse specifications or get factory-direct quotations.
+            Compare advertising formats, printing products and signage options by application.
+            Select a suitable solution and request a quotation based on quantity, location and
+            timing.
           </p>
+
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <Link
+              to="/contact-us"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gold-gradient text-[#0B2545] text-xs font-heading font-extrabold uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity"
+            >
+              Request product quote
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-heading font-bold hover:bg-white/20 transition-colors"
+            >
+              Browse service categories
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
             {[
@@ -594,9 +614,10 @@ export default function Products() {
   return (
     <>
       <SEOHead
-        title="All Advertising Products & Services in Hyderabad | Global Marketing Solutions"
-        description="Explore our complete suite of verified advertising, signage, transit branding, and printing products in Hyderabad."
+        title={seoOverrides['/products'].title}
+        description={seoOverrides['/products'].description}
         canonicalPath="/products"
+        extraSchema={[seoOverrides['/products'].extraSchema, getFaqSchema(seoOverrides['/products'].faqs)]}
         breadcrumbs={[
           { label: 'Home', path: '/' },
           { label: 'Products & Services', path: '/products' }
@@ -619,7 +640,7 @@ export default function Products() {
                   ? allCategories.find((c) => c.slug === activeCategory)?.name || 'Category Products'
                   : activeGroup !== 'all'
                   ? superCategories.find((g) => g.id === activeGroup)?.name || 'Selected Division'
-                  : 'All Advertising, Signage & Printing Products'}
+                  : 'Browse by category'}
               </h2>
             </div>
 
@@ -676,7 +697,7 @@ export default function Products() {
       <section className="py-12 sm:py-16 bg-white">
         <div className="container-luxury">
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-ink mb-6">
-            Our Core Advertising Services &amp; Divisions
+            Related services
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {dynamicServices.map((svc) => (
@@ -717,6 +738,44 @@ export default function Products() {
             {customServices.map((service, idx) => (
               <ServiceCard key={service.id} service={service} index={idx} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-10 bg-white border-t border-border">
+        <div className="container-luxury grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-xl border border-border bg-ivory p-6">
+            <h2 className="font-heading text-lg sm:text-xl font-extrabold text-ink mb-2">
+              Compare formats
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Review product specifications, usage applications, and campaign visibility formats across transit media, LED signage, outdoor hoardings, and commercial printing.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-ivory p-6">
+            <h2 className="font-heading text-lg sm:text-xl font-extrabold text-ink mb-2">
+              Quote requirements
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Share your preferred format, dimensions, quantity, delivery location, and campaign dates so our Hyderabad team can confirm current pricing and timelines.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-ivory border-t border-border">
+        <div className="container-luxury max-w-4xl">
+          <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-ink mb-4">
+            Frequently Asked Questions
+          </h2>
+          <div className="rounded-xl border border-border bg-white p-5 sm:p-6 shadow-xs">
+            <h3 className="font-heading text-sm sm:text-base font-bold text-ink mb-2">
+              How can I request product pricing?
+            </h3>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Select a product and share the required quantity, specification and delivery location.
+              The team can confirm current quote terms.
+            </p>
           </div>
         </div>
       </section>

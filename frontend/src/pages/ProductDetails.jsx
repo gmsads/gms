@@ -7,6 +7,7 @@ import {
   MessageCircle,
   PhoneCall,
   ArrowLeft,
+  ArrowRight,
   ShieldCheck,
   MapPin,
   Layers,
@@ -23,6 +24,8 @@ import {
   Image as ImageIcon
 } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import ProductCard from '../components/common/ProductCard';
 import EnquiryForm from '../components/common/EnquiryForm';
@@ -407,7 +410,7 @@ function Lightbox({ image, alt, onClose }) {
 /* ============================================================
    HERO
    ============================================================ */
-function ProductHero({ product, breadcrumbs }) {
+function ProductHero({ product, breadcrumbs, seo }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-50px' });
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -459,7 +462,7 @@ function ProductHero({ product, breadcrumbs }) {
 
         <h1 className="font-heading font-black text-white leading-[0.95] tracking-tight max-w-5xl">
           <span className="block text-[2.2rem] sm:text-5xl lg:text-6xl xl:text-7xl">
-            <KineticWords text={product.name.toUpperCase()} inView={inView} delay={0.4} wordDelay={0.08} />
+            <KineticWords text={(seo?.h1 || product.name).toUpperCase()} inView={inView} delay={0.4} wordDelay={0.08} />
           </span>
           <span className="block text-sm sm:text-base mt-3 font-heading font-bold uppercase tracking-[0.3em] text-amber-300/80">
             GMS Verified #{String(product.index).padStart(2, '0')} • Hyderabad
@@ -817,7 +820,7 @@ function ActionRow({ product, whatsappUrl }) {
 /* ============================================================
    DESCRIPTION PANEL
    ============================================================ */
-function DescriptionPanel({ product }) {
+function DescriptionPanel({ product, seo }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -834,11 +837,11 @@ function DescriptionPanel({ product }) {
       </div>
 
       <h2 className="font-heading font-black text-ink text-xl sm:text-2xl leading-tight mb-3">
-        What This Service Delivers
+        {seo?.h2Sections?.[0]?.heading || 'What This Service Delivers'}
       </h2>
 
       <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-        {product.description}
+        {seo?.body || product.description}
       </p>
 
       {product.hasVerifiedPrice && (
@@ -949,20 +952,33 @@ export default function ProductDetails() {
   });
 
   const isCustomService = !!customServicesData[slug];
+  const seo = seoOverrides[`/products/${product.slug || slug}`] || null;
+  const pageSchemas = [];
+  if (seo?.extraSchema) {
+    pageSchemas.push(seo.extraSchema);
+  } else if (!isCustomService) {
+    pageSchemas.push(getServiceSchema(product));
+  }
+  if (seo?.faqs?.length) {
+    pageSchemas.push(getFaqSchema(seo.faqs));
+  }
 
   return (
     <>
       <SEOHead
-        title={`${product.name} in Hyderabad | ${product.categoryName} | GMS`}
-        description={`${product.name} in Hyderabad by Global Marketing Solutions (GMS). ${product.description.slice(0, 135)}`}
-        canonicalPath={`/products/${product.id || product.slug}`}
+        title={seo?.title || `${product.name} in Hyderabad | ${product.categoryName} | GMS`}
+        description={
+          seo?.description ||
+          `${product.name} in Hyderabad by Global Marketing Solutions (GMS). ${product.description.slice(0, 135)}`
+        }
+        canonicalPath={`/products/${product.slug || product.id}`}
         ogImage={product.primaryImage}
         breadcrumbs={breadcrumbs}
-        extraSchema={!isCustomService ? getServiceSchema(product) : undefined}
+        extraSchema={pageSchemas.length > 0 ? pageSchemas : undefined}
         keywords={`${product.name}, ${product.categoryName} in Hyderabad, Global Marketing Solutions Hyderabad`}
       />
 
-      <ProductHero product={product} breadcrumbs={breadcrumbs} />
+      <ProductHero product={product} breadcrumbs={breadcrumbs} seo={seo} />
 
       <section className="py-8 sm:py-12 bg-ivory border-b border-border">
         <div className="container-luxury">
@@ -1005,10 +1021,57 @@ export default function ProductDetails() {
 
             {/* RIGHT: Content stack */}
             <div className="lg:col-span-7 space-y-4">
-              <DescriptionPanel product={product} />
+              <DescriptionPanel product={product} seo={seo} />
               <FeaturesGrid product={product} />
               <SpecsDashboard product={product} />
               <ActionRow product={product} whatsappUrl={whatsappUrl} />
+
+              {seo?.h2Sections?.length > 1 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {seo.h2Sections.slice(1).map((sec) => (
+                    <div
+                      key={sec.heading}
+                      className="bg-white rounded-2xl border border-border p-5 shadow-xs"
+                    >
+                      <h2 className="font-heading font-extrabold text-ink text-base sm:text-lg mb-1.5">
+                        {sec.heading}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                        {sec.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {seo?.faqs?.length > 0 && (
+                <div className="bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-xs space-y-3">
+                  <h2 className="font-heading font-extrabold text-ink text-lg sm:text-xl">
+                    Frequently asked questions
+                  </h2>
+                  {seo.faqs.map((faq) => (
+                    <div key={faq.question} className="pt-2 border-t border-border/60 first:pt-0 first:border-t-0">
+                      <h3 className="font-heading text-sm sm:text-base font-bold text-ink mb-1">
+                        {faq.question}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                  {seo.internalLink && (
+                    <div className="pt-2">
+                      <Link
+                        to={seo.internalLink.path}
+                        className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-brand-indigo hover:text-gold transition-colors"
+                      >
+                        <span>Related: {seo.internalLink.label}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
@@ -1031,7 +1094,7 @@ export default function ProductDetails() {
                   Direct Quotation Desk
                 </span>
                 <h2 className="font-heading font-black text-ink text-xl sm:text-2xl leading-tight">
-                  Enquire About {product.name}
+                  {seo?.ctaLabel || `Enquire About ${product.name}`}
                 </h2>
                 <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                   Share your quantity, custom dimensions, or Hyderabad campaign duration for

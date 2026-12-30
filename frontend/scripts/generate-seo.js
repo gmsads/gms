@@ -4,6 +4,7 @@ import { products } from '../src/data/products.js';
 import { categories } from '../src/data/categories.js';
 import { defaultBlogs } from '../src/data/blogs.js';
 import { companyInfo } from '../src/data/company.js';
+import { seoOverrides } from '../src/data/seoOverrides.js';
 import { getGlobalSchemas, getBreadcrumbSchema, getServiceSchema, getFaqSchema } from '../src/utils/seo.js';
 
 const DOMAIN = 'https://globalmarketingsolutions.in';
@@ -238,7 +239,21 @@ const blogPages = defaultBlogs.map((post) => ({
   seoBody: `${post.excerpt} ${Array.isArray(post.content) ? post.content.join(' ') : post.content}`
 }));
 
-const allPages = [...corePages, ...productPages, ...blogPages];
+const allPages = [...corePages, ...productPages, ...blogPages].map((page) => {
+  const ov = seoOverrides[page.path];
+  if (!ov) return page;
+  return {
+    ...page,
+    title: ov.title || page.title,
+    description: ov.description || page.description,
+    seoHeading: ov.h1 || page.seoHeading,
+    seoBody: ov.body || page.seoBody,
+    h2Sections: ov.h2Sections || page.h2Sections,
+    faqs: ov.faqs || page.faqs,
+    extraSchema: ov.extraSchema || page.extraSchema,
+    ctaLabel: ov.ctaLabel || page.ctaLabel
+  };
+});
 
 // 1. Generate XML Sitemap
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -309,7 +324,22 @@ if (fs.existsSync(templatePath)) {
       .join('')}</section>`;
   };
 
+  const renderCustomSectionsHtml = (page) => {
+    if (!Array.isArray(page.h2Sections) || page.h2Sections.length === 0) return '';
+    return page.h2Sections
+      .map(
+        (sec) =>
+          `<section><h2>${escapeHtml(sec.heading)}</h2><p>${escapeHtml(sec.text)}</p></section>`
+      )
+      .join('');
+  };
+
   const renderPageMainSections = (page) => {
+    const customSections = renderCustomSectionsHtml(page);
+    const customCta = page.ctaLabel
+      ? `<p><a href="/contact-us">${escapeHtml(page.ctaLabel)}</a></p>`
+      : '';
+
     if (page.product) {
       const p = page.product;
       const featuresHtml =
@@ -335,9 +365,11 @@ if (fs.existsSync(templatePath)) {
 
       const ctaHtml = `<section><h2>Request a Quotation for ${escapeHtml(p.name)}</h2><p>Contact Global Marketing Solutions (GMS) at <a href="tel:+91${
         companyInfo.primaryPhone
-      }">${escapeHtml(companyInfo.phoneInternational)}</a> or <a href="/contact-us">request a custom quote online</a>.</p></section>`;
+      }">${escapeHtml(companyInfo.phoneInternational)}</a> or <a href="/contact-us">${escapeHtml(
+        page.ctaLabel || 'request a custom quote online'
+      )}</a>.</p></section>`;
 
-      return `${featuresHtml}${specsHtml}${renderFaqsHtml(
+      return `${customSections}${featuresHtml}${specsHtml}${renderFaqsHtml(
         page.faqs,
         `Frequently Asked Questions about ${p.name}`
       )}${relatedHtml}${ctaHtml}`;
@@ -351,7 +383,7 @@ if (fs.existsSync(templatePath)) {
         .slice(0, 18)
         .map((p) => `<li><a href="/products/${escapeHtml(p.slug)}">${escapeHtml(p.name)}</a></li>`)
         .join('')}</ul><p><a href="/products">Explore all products and services</a></p></section>`;
-      return `${catHtml}${topProductsHtml}${renderFaqsHtml(page.faqs)}`;
+      return `${customSections}${customCta}${catHtml}${topProductsHtml}${renderFaqsHtml(page.faqs)}`;
     }
 
     if (page.path === '/products' || page.path === '/services') {
@@ -361,7 +393,7 @@ if (fs.existsSync(templatePath)) {
       const prodListHtml = `<section><h2>Complete Advertising &amp; Printing Directory</h2><ul>${products
         .map((p) => `<li><a href="/products/${escapeHtml(p.slug)}">${escapeHtml(p.name)} — ${escapeHtml(p.categoryName)}</a></li>`)
         .join('')}</ul></section>`;
-      return `${catHtml}${prodListHtml}`;
+      return `${customSections}${customCta}${catHtml}${prodListHtml}${renderFaqsHtml(page.faqs)}`;
     }
 
     if (page.path === '/blog') {
@@ -371,10 +403,10 @@ if (fs.existsSync(templatePath)) {
               .map((b) => `<li><a href="/blog/${escapeHtml(b.slug)}">${escapeHtml(b.title)}</a></li>`)
               .join('')}</ul></section>`
           : '';
-      return `${blogLinks}<section><h2>Explore Our Services</h2><p>Browse our <a href="/products">advertising and printing services</a> or <a href="/contact-us">contact GMS Hyderabad</a>.</p></section>`;
+      return `${customSections}${customCta}${blogLinks}${renderFaqsHtml(page.faqs)}<section><h2>Explore Our Services</h2><p>Browse our <a href="/products">advertising and printing services</a> or <a href="/contact-us">contact GMS Hyderabad</a>.</p></section>`;
     }
 
-    return `<section><h2>Explore Global Marketing Solutions (GMS)</h2><ul><li><a href="/products">View All Advertising &amp; Printing Services</a></li><li><a href="/portfolio">View Our Work Portfolio</a></li><li><a href="/testimonials">Read Client Testimonials</a></li><li><a href="/contact-us">Contact Our Hyderabad Office</a></li></ul></section>`;
+    return `${customSections}${customCta}${renderFaqsHtml(page.faqs)}<section><h2>Explore Global Marketing Solutions (GMS)</h2><ul><li><a href="/products">View All Advertising &amp; Printing Services</a></li><li><a href="/portfolio">View Our Work Portfolio</a></li><li><a href="/testimonials">Read Client Testimonials</a></li><li><a href="/contact-us">Contact Our Hyderabad Office</a></li></ul></section>`;
   };
 
   const renderFooter = () =>

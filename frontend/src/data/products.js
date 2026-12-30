@@ -1773,36 +1773,6 @@ export const products = [
     "altText": "Digital Wall Poster by Global Marketing Solutions (GMS) in Hyderabad"
   },
   {
-    "id": "gms-prod-54",
-    "index": 54,
-    "name": "Logo Design Services",
-    "originalName": "Logo Design Services",
-    "slug": "logo-design-services",
-    "anchor": "logo-design-services",
-    "categorySlug": "new-items",
-    "categoryName": "New Items",
-    "superCategory": "creative-digital",
-    "price": "Ask For Price",
-    "hasVerifiedPrice": false,
-    "brochureUrl": null,
-    "legacyUrl": "https://www.globalmarketingsolutions.in/new-items.html#logo-design-services",
-    "specs": {},
-    "hasVerifiedSpecs": false,
-    "description": "Custom Corporate Logo Design Services creating distinctive, scalable brand identities for businesses across signage, print collateral, packaging, and digital platforms.",
-    "features": [
-      "Original vector concepts tailored to your industry",
-      "Scalable master files for giant hoardings and business cards",
-      "Typography and brand color palette guidelines",
-      "Fast revision cycles with experienced brand designers"
-    ],
-    "images": [
-      "https://5.imimg.com/data5/SELLER/Default/2025/7/528570185/PL/HR/OF/49690461/logo-designing-service-1000x1000.jpg",
-      "https://5.imimg.com/data5/SELLER/Default/2023/4/298492139/OE/DK/PM/49690461/logo-designing-services-1000x1000.png"
-    ],
-    "primaryImage": "https://5.imimg.com/data5/SELLER/Default/2025/7/528570185/PL/HR/OF/49690461/logo-designing-service-1000x1000.jpg",
-    "altText": "Logo Design Services by Global Marketing Solutions (GMS) in Hyderabad"
-  },
-  {
     "id": "gms-prod-55",
     "index": 55,
     "name": "Inflatable Balloons",
@@ -1916,10 +1886,10 @@ export const products = [
       "Lead generation and brand awareness optimization"
     ],
     "images": [
-      "https://5.imimg.com/data5/SELLER/Default/2025/7/528479259/WG/BF/WC/49690461/gms-board-1000x1000.png",
-      "https://5.imimg.com/data5/SELLER/Default/2025/7/528570185/PL/HR/OF/49690461/logo-designing-service-1000x1000.jpg"
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80"
     ],
-    "primaryImage": "https://5.imimg.com/data5/SELLER/Default/2025/7/528479259/WG/BF/WC/49690461/gms-board-1000x1000.png",
+    "primaryImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
     "altText": "Digital Marketing Services by Global Marketing Solutions (GMS) in Hyderabad"
   },
   {

@@ -11,7 +11,8 @@ export default function SEOHead({
   ogType = 'website',
   breadcrumbs = [],
   extraSchema = null,
-  keywords = ''
+  keywords = '',
+  noindex = false
 }) {
   const fullCanonical = `${companyInfo.canonicalBase}${canonicalPath === '/' ? '/' : canonicalPath}`;
   const fullTitle = title.includes('Global Marketing Solutions') || title.includes('GMS')
@@ -21,12 +22,17 @@ export default function SEOHead({
   const schemas = [...getGlobalSchemas()];
   const breadcrumbSchema = getBreadcrumbSchema(breadcrumbs);
   if (breadcrumbSchema) schemas.push(breadcrumbSchema);
-  if (extraSchema) schemas.push(extraSchema);
+  if (Array.isArray(extraSchema)) {
+    schemas.push(...extraSchema.filter(Boolean));
+  } else if (extraSchema) {
+    schemas.push(extraSchema);
+  }
 
   return (
     <Helmet>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
+      {noindex && <meta name="robots" content="noindex, nofollow" />}
       {keywords && <meta name="keywords" content={keywords} />}
       <link rel="canonical" href={fullCanonical} />
 

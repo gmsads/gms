@@ -13,6 +13,8 @@ import {
   Scale
 } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import { companyInfo } from '../data/company';
 
@@ -56,9 +58,10 @@ export default function Terms() {
   return (
     <>
       <SEOHead
-        title="Terms & Conditions | Global Marketing Solutions (GMS) Hyderabad"
-        description="Read the official Terms & Conditions governing the use of the Global Marketing Solutions (GMS) website and our advertising, branding, signage, and printing services."
+        title={seoOverrides['/terms'].title}
+        description={seoOverrides['/terms'].description}
         canonicalPath="/terms"
+        extraSchema={[seoOverrides['/terms'].extraSchema, getFaqSchema(seoOverrides['/terms'].faqs)]}
         breadcrumbs={[
           { label: 'Home', path: '/' },
           { label: 'Terms & Conditions', path: '/terms' }
@@ -122,7 +125,7 @@ export default function Terms() {
           {/* Compact kinetic headline */}
           <h1 className="font-heading font-black text-white leading-tight tracking-tight max-w-4xl text-2xl sm:text-3xl lg:text-[38px]">
             <KineticHeading
-              text="TERMS & CONDITIONS FOR"
+              text="Terms and"
               inView={inViewHero}
               delay={0.3}
               wordDelay={0.06}
@@ -135,15 +138,9 @@ export default function Terms() {
                 className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent italic"
                 style={{ fontStyle: 'italic' }}
               >
-                BUSINESS ENGAGEMENT
+                Conditions
               </motion.span>
-            </span>{' '}
-            <KineticHeading
-              text="&amp; SERVICES."
-              inView={inViewHero}
-              delay={0.9}
-              wordDelay={0.06}
-            />
+            </span>
           </h1>
 
           {/* Body copy + inline stat pills */}
@@ -154,9 +151,24 @@ export default function Terms() {
             className="mt-3 max-w-3xl space-y-2.5"
           >
             <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-              These Terms &amp; Conditions govern your use of our website and your engagement with our advertising,
-              branding, signage, printing, and transit media services.
+              These Terms and Conditions set out the quotation, production, campaign execution,
+              payment, and dispute contact terms that apply to Global Marketing Solutions customers.
             </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <Link
+                to="/contact-us"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gold-gradient text-[#0B2545] text-xs font-heading font-extrabold uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity"
+              >
+                Ask about quotation terms
+              </Link>
+              <Link
+                to="/contact-us"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-heading font-bold hover:bg-white/20 transition-colors"
+              >
+                Contact GMS for clarification
+              </Link>
+            </div>
 
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
               {[
@@ -581,6 +593,42 @@ export default function Terms() {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-xl border border-border bg-white p-4">
+              <h2 className="font-heading text-sm font-extrabold text-ink mb-1">Quotations</h2>
+              <p className="text-xs text-ink-muted">Written quotes confirm formats, quantities, inclusions, taxes, and validity periods.</p>
+            </div>
+            <div className="rounded-xl border border-border bg-white p-4">
+              <h2 className="font-heading text-sm font-extrabold text-ink mb-1">Production and approval</h2>
+              <p className="text-xs text-ink-muted">Printing, signage fabrication, and transit branding start after artwork and order approval.</p>
+            </div>
+            <div className="rounded-xl border border-border bg-white p-4">
+              <h2 className="font-heading text-sm font-extrabold text-ink mb-1">Payments</h2>
+              <p className="text-xs text-ink-muted">Payment milestones and settlement schedules are stated on each quotation and invoice.</p>
+            </div>
+            <div className="rounded-xl border border-border bg-white p-4">
+              <h2 className="font-heading text-sm font-extrabold text-ink mb-1">Cancellations and dispute contact</h2>
+              <p className="text-xs text-ink-muted">Contact our L. B. Nagar desk at +91 99853 30008 for order changes or clarification.</p>
+            </div>
+          </div>
+
+          <div className="mt-6 rounded-xl border border-border bg-white p-5 sm:p-6 shadow-xs">
+            <h2 className="font-heading text-lg font-extrabold text-ink mb-2">
+              Frequently Asked Questions
+            </h2>
+            <h3 className="font-heading text-sm font-bold text-ink mb-1">
+              Where can I check quotation terms?
+            </h3>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Refer to the approved terms on this page and ask Global Marketing Solutions for the
+              terms applicable to your specific quotation via our{' '}
+              <Link to="/contact-us" className="text-brand-indigo font-bold hover:underline">
+                Contact Us
+              </Link>{' '}
+              page.
+            </p>
           </div>
         </div>
       </section>

@@ -113,7 +113,8 @@ const LEGACY_301_MAP = {
   '/privacy.html': '/privacy',
   '/privacy-policy': '/privacy',
   '/terms.html': '/terms',
-  '/terms-and-conditions': '/terms'
+  '/terms-and-conditions': '/terms',
+  '/products/logo-design-services': '/products/logo-designing-service'
 };
 
 app.use((req, res, next) => {

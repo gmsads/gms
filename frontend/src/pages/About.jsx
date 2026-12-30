@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ShieldCheck,
   Award,
@@ -21,6 +22,8 @@ import {
 } from 'lucide-react';
 import { motion, useInView, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import Button from '../components/common/Button';
 import { companyInfo } from '../data/company';
@@ -234,7 +237,7 @@ function AboutHero() {
         {/* Compact kinetic headline */}
         <h1 className="font-heading font-black text-white leading-tight tracking-tight max-w-4xl text-2xl sm:text-3xl lg:text-[38px]">
           <KineticHeading
-            text="WE MAKE BRANDS"
+            text="About Global"
             inView={inView}
             delay={0.3}
             wordDelay={0.06}
@@ -247,11 +250,11 @@ function AboutHero() {
               className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent italic"
               style={{ fontStyle: 'italic' }}
             >
-              IMPOSSIBLE
+              Marketing
             </motion.span>
           </span>{' '}
           <KineticHeading
-            text="TO IGNORE."
+            text="Solutions"
             inView={inView}
             delay={0.9}
             wordDelay={0.06}
@@ -266,8 +269,9 @@ function AboutHero() {
           className="mt-3 max-w-3xl space-y-2.5"
         >
           <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-            In-house signage, fleet fabrication, and commercial print manufacturing from our L. B.
-            Nagar headquarters — a complete 1-stop solution for outdoor advertising and transit media.
+            Global Marketing Solutions is an advertising, branding, signage and printing business
+            based in Hyderabad. Our team helps businesses plan promotional formats, coordinate
+            production and execute outdoor campaigns across local markets.
           </p>
 
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
@@ -326,7 +330,7 @@ function AboutStory() {
 
             <h2 className="font-heading font-black text-ink leading-[1.05] mb-6 text-3xl sm:text-4xl lg:text-5xl">
               <KineticHeading
-                text="Carving a Niche in Quality Advertising & Brand Execution"
+                text="Our team"
                 inView={inView}
                 delay={0.2}
                 wordDelay={0.05}
@@ -485,7 +489,7 @@ function AboutVisionMission() {
             </motion.div>
             <h2 className="font-heading font-black text-ink text-3xl sm:text-4xl lg:text-5xl leading-[1.05] max-w-2xl">
               <KineticHeading
-                text="Vision, Mission & a Non-Negotiable Commitment to Quality."
+                text="Areas served"
                 inView={inView}
                 delay={0.3}
                 wordDelay={0.04}
@@ -634,7 +638,7 @@ function AboutCapabilities() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12">
           <h2 className="font-heading font-black text-white text-3xl sm:text-4xl lg:text-5xl leading-[1.05] max-w-2xl">
             <KineticHeading
-              text="Four Pillars of Our Advertising & Manufacturing Operations."
+              text="Facilities and workflow"
               inView={inView}
               delay={0.3}
               wordDelay={0.04}
@@ -816,7 +820,7 @@ function AboutFactsheet() {
             </motion.div>
             <h2 className="font-heading font-black text-ink text-3xl sm:text-4xl lg:text-5xl leading-[1.05]">
               <KineticHeading
-                text="The Numbers Behind the Name."
+                text="Verified business details"
                 inView={inView}
                 delay={0.3}
                 wordDelay={0.05}
@@ -1058,9 +1062,16 @@ function AboutFinalCTA() {
             onClick={() => openEnquiryModal()}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0B2545] text-white hover:bg-[#0F5298] font-heading font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xl"
           >
-            Request a Quote
+            Meet the team
             <ArrowUpRight className="w-4 h-4" />
           </button>
+          <Link
+            to="/contact-us"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white text-[#0B2545] hover:bg-gray-100 font-heading font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md"
+          >
+            Contact the Hyderabad team
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
           <a
             href={companyInfo.phoneHref}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white text-[#0B2545] hover:bg-gray-100 font-heading font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md"
@@ -1078,9 +1089,10 @@ export default function About() {
   return (
     <>
       <SEOHead
-        title="About Global Marketing Solutions (GMS) | Advertising Agency & Manufacturer in Hyderabad"
-        description="Backed by 10+ years of experience and 5K+ happy customers in Hyderabad under CEO Mr. Rudraram Bala Brahma Chary, Global Marketing Solutions (GMS) is your 1-stop solution for Advertising, Signage & Printing with 100% on-time delivery."
+        title={seoOverrides['/about-us'].title}
+        description={seoOverrides['/about-us'].description}
         canonicalPath="/about-us"
+        extraSchema={[seoOverrides['/about-us'].extraSchema, getFaqSchema(seoOverrides['/about-us'].faqs)]}
         breadcrumbs={[
           { label: 'Home', path: '/' },
           { label: 'About Us', path: '/about-us' }
@@ -1093,6 +1105,22 @@ export default function About() {
       <AboutVisionMission />
       <AboutCapabilities />
       <AboutFactsheet />
+      <section className="py-12 bg-ivory border-t border-border">
+        <div className="container-luxury max-w-4xl">
+          <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-ink mb-4">
+            Frequently Asked Questions
+          </h2>
+          <div className="rounded-xl border border-border bg-white p-5 sm:p-6 shadow-xs">
+            <h3 className="font-heading text-sm sm:text-base font-bold text-ink mb-2">
+              Who leads Global Marketing Solutions?
+            </h3>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Global Marketing Solutions (GMS) is led by CEO Mr. Rudraram Bala Brahma Chary from our
+              L. B. Nagar, Hyderabad headquarters.
+            </p>
+          </div>
+        </div>
+      </section>
       <AboutFinalCTA />
     </>
   );

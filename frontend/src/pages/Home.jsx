@@ -22,6 +22,8 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import { companyInfo } from '../data/company';
 import { products } from '../data/products';
 import { categories } from '../data/categories';
@@ -500,9 +502,9 @@ const clientBrands = [
 
 const gmsFaqs = [
   {
-    question: 'What services does Global Marketing Solutions (GMS) provide?',
+    question: 'What services does GMS offer?',
     answer:
-      'Global Marketing Solutions (GMS) is a full-service advertising, branding, signage manufacturing, and commercial printing agency in L. B. Nagar, Hyderabad. We provide verified products and services across Mobile Van Advertising, LED Video Vans, Auto Rickshaw & Bus Branding, 3D LED & Acrylic Sign Boards, No Parking Sign Boards, Outdoor Hoardings, Sky Balloons, Canopy Tents, Commercial Printing, Newspaper/TV/FM/Cinema Ads, and Website & Digital Marketing.'
+      'GMS offers outdoor and transit advertising, signage and printing solutions. Contact our team to discuss an integrated campaign.'
   },
   {
     question: 'Why should brands choose Global Marketing Solutions?',
@@ -716,9 +718,10 @@ export default function Home() {
   return (
     <div className="bg-white">
       <SEOHead
-        title="Global Marketing Solutions (GMS) | Branding, Printing & Signage Agency in Hyderabad"
-        description="Global Marketing Solutions (GMS) is a premier advertising agency providing branding, printing, and signage services in L. B. Nagar, Hyderabad. Call 99853 30008 / 99853 30004."
+        title={seoOverrides['/'].title}
+        description={seoOverrides['/'].description}
         canonicalPath="/"
+        extraSchema={[seoOverrides['/'].extraSchema, getFaqSchema(seoOverrides['/'].faqs)]}
         keywords="Advertising Agency in Hyderabad, Branding Printing and Signage Services Hyderabad, Mobile Van Advertising Hyderabad, Auto Rickshaw Advertising Hyderabad, LED Sign Boards Hyderabad, Global Marketing Solutions"
       />
 
@@ -764,10 +767,36 @@ export default function Home() {
               initial={{ opacity: 1, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE_CINEMA }}
-              className="mb-3 font-heading font-extrabold text-white text-[28px] leading-[34px] sm:text-[40px] sm:leading-[46px] lg:text-[44px] lg:leading-[52px]"
+              className="mb-2 font-heading font-extrabold text-white text-[26px] leading-[32px] sm:text-[36px] sm:leading-[42px] lg:text-[40px] lg:leading-[48px]"
             >
-              Make Your Brand Impossible to Ignore
+              Advertising, Branding, Printing &amp; Events in Hyderabad
             </motion.h1>
+
+            <p className="mb-2 font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300">
+              Make Your Brand Impossible to Ignore
+            </p>
+
+            <p className="mb-3 text-xs sm:text-sm text-white/90 leading-relaxed">
+              GMS brings outdoor advertising, branding, signage and printing into one Hyderabad-based enquiry. Tell us your business goal, location, campaign dates and budget so our team can recommend a suitable mix.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 mb-3">
+              <button
+                type="button"
+                onClick={() => openEnquiryModal({ productName: 'Integrated Advertising Campaign' })}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gold-gradient text-[#0B2545] text-xs font-heading font-extrabold uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity"
+              >
+                Get campaign proposal
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-heading font-bold hover:bg-white/20 transition-colors"
+              >
+                Explore advertising services
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
 
             <motion.div
               initial={{ opacity: 0, y: 18 }}
@@ -947,7 +976,7 @@ export default function Home() {
               <CinemaLine inView={inView} delay={0.05} y={18}>
                 <div className="flex items-center justify-between mt-8 mb-3">
                   <h2 className="font-heading text-[22px] sm:text-[26px] font-bold text-ink">
-                    Browse Media by Genre
+                    Advertising services
                   </h2>
                   <Link
                     to="/products"
@@ -1009,7 +1038,7 @@ export default function Home() {
               <div className="mt-10 flex flex-wrap items-center rounded-[16px] px-6 sm:px-10 py-8 bg-gms-dark-gradient relative overflow-hidden min-h-[210px] shadow-editorial-lg">
                 <div className="w-full md:w-9/12 text-white relative z-10">
                   <h2 className="mb-2 font-heading font-bold text-white text-[22px] sm:text-[30px] leading-tight">
-                    In-House Signage, Fleet Fabrication &amp; Printing in Hyderabad
+                    How GMS plans campaigns
                   </h2>
                   <p className="text-sm sm:text-base text-white/90 max-w-2xl leading-relaxed">
                     Backed by 10+ years of experience and 5K+ happy customers in L. B. Nagar,
@@ -1266,7 +1295,7 @@ export default function Home() {
                         Hover or Tap Any Panel to Expand
                       </span>
                       <h2 className="font-heading text-[22px] sm:text-[28px] font-extrabold text-ink leading-tight">
-                        Featured Signage, Transit &amp; Printing Solutions
+                        Selected project examples
                       </h2>
                     </div>
 
@@ -1433,7 +1462,7 @@ export default function Home() {
               <div className="flex flex-row flex-wrap items-center justify-between gap-6">
                 <CinemaLine inView={inView} delay={0.1} y={24} className="w-full lg:w-7/12 space-y-2">
                   <h2 className="text-white text-[22px] sm:text-[32px] font-heading font-bold leading-tight">
-                    Need Help Planning Your Next Branding, Signage or Printing Campaign?
+                    Request a quote
                   </h2>
                   <p className="text-white/90 text-sm sm:text-base">
                     Connect directly with our L. B. Nagar fabrication and campaign execution team for

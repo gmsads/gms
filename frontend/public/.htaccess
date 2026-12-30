@@ -30,6 +30,7 @@
   RewriteRule ^privacy-policy/?$ /privacy [R=301,L,QSA]
   RewriteRule ^terms\.html$ /terms [R=301,L,QSA]
   RewriteRule ^terms-and-conditions/?$ /terms [R=301,L,QSA]
+  RewriteRule ^products/logo-design-services/?$ /products/logo-designing-service [R=301,L,QSA]
 
   # Let Node.js (Passenger) handle all /api/* and /uploads/* requests
   RewriteCond %{REQUEST_URI} ^/(api|uploads)(/|$)

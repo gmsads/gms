@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import {
   MapPin,
@@ -10,6 +11,8 @@ import {
   Navigation
 } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import EnquiryForm from '../components/common/EnquiryForm';
 import SocialLinks from '../components/common/SocialLinks';
@@ -109,7 +112,7 @@ function ContactHero() {
         {/* Compact kinetic headline */}
         <h1 className="font-heading font-black text-white leading-tight tracking-tight max-w-4xl text-2xl sm:text-3xl lg:text-[38px]">
           <KineticHeading
-            text="LET'S BUILD SOMETHING"
+            text="Contact Global Marketing"
             inView={inView}
             delay={0.3}
             wordDelay={0.06}
@@ -122,11 +125,11 @@ function ContactHero() {
               className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent italic"
               style={{ fontStyle: 'italic' }}
             >
-              UNFORGETTABLE
+              Solutions
             </motion.span>
           </span>{' '}
           <KineticHeading
-            text="TOGETHER."
+            text="in LB Nagar"
             inView={inView}
             delay={0.9}
             wordDelay={0.06}
@@ -141,11 +144,25 @@ function ContactHero() {
           className="mt-3 max-w-3xl space-y-2.5"
         >
           <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-            Visit our L. B. Nagar headquarters or speak directly with our campaign planners at{' '}
-            <strong className="text-amber-300">{companyInfo.phoneInternational}</strong> /{' '}
-            <strong className="text-amber-300">{companyInfo.secondaryPhoneInternational}</strong>{' '}
-            for mobile vans, 3D LED sign boards, transit branding, and commercial printing.
+            Contact our Hyderabad team to discuss advertising, printing, signage or a promotional
+            campaign. Share your required format, locality, quantity or dates and your preferred
+            contact method.
           </p>
+
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <a
+              href="#contact-quote-form"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gold-gradient text-[#0B2545] text-xs font-heading font-extrabold uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity"
+            >
+              Request quotation
+            </a>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-heading font-bold hover:bg-white/20 transition-colors"
+            >
+              Explore services before enquiring
+            </Link>
+          </div>
 
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
             {[
@@ -209,9 +226,10 @@ export default function Contact() {
   return (
     <>
       <SEOHead
-        title="Contact Global Marketing Solutions (GMS) | Advertising Agency in L. B. Nagar, Hyderabad"
-        description="Contact Global Marketing Solutions (GMS) at 2nd floor, Plot no 204, RTC colony, Kamineni Hospital Bypass Rd, opposite suryodhaya colony, khaman, L. B. Nagar, Hyderabad, Telangana 500074. Call 99853 30008 / 99853 30004."
+        title={seoOverrides['/contact-us'].title}
+        description={seoOverrides['/contact-us'].description}
         canonicalPath="/contact-us"
+        extraSchema={[seoOverrides['/contact-us'].extraSchema, getFaqSchema(seoOverrides['/contact-us'].faqs)]}
         breadcrumbs={[
           { label: 'Home', path: '/' },
           { label: 'Contact Us', path: '/contact-us' }
@@ -252,10 +270,10 @@ export default function Contact() {
                         <CinemaLine inView={inView} delay={0.3} y={14}>
                           <div>
                             <h2 className="font-heading text-lg sm:text-xl font-extrabold text-ink">
-                              {companyInfo.name}
+                              Office contact
                             </h2>
                             <p className="text-xs font-heading font-bold text-gold mt-0.5">
-                              {companyInfo.tagline}
+                              {companyInfo.name} — {companyInfo.tagline}
                             </p>
                           </div>
                         </CinemaLine>
@@ -356,7 +374,7 @@ export default function Contact() {
             </div>
 
             {/* RIGHT — Enquiry Form */}
-            <div className="lg:col-span-7 flex">
+            <div id="contact-quote-form" className="lg:col-span-7 flex">
               <CinemaReveal>
                 {(inView) => (
                   <CinemaLine inView={inView} delay={0.25} y={30} blur={false} className="w-full flex">
@@ -367,7 +385,7 @@ export default function Contact() {
                             Send Us Your Requirement
                           </span>
                           <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
-                            Request a Free Quotation
+                            Request a quote
                           </h2>
                           <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
                             Select any product or advertising service below for direct pricing and
@@ -403,7 +421,7 @@ export default function Contact() {
                     </CinemaLine>
                     <CinemaLine inView={inView} delay={0.25} y={20}>
                       <h2 className="font-heading-h2 font-extrabold text-ink">
-                        Find Global Marketing Solutions in L. B. Nagar, Hyderabad
+                        Directions
                       </h2>
                     </CinemaLine>
                     <CinemaLine inView={inView} delay={0.4} y={14}>
@@ -444,6 +462,32 @@ export default function Contact() {
               </>
             )}
           </CinemaReveal>
+        </div>
+      </section>
+
+      <section className="py-10 bg-ivory border-t border-border">
+        <div className="container-luxury grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-xl border border-border bg-white p-6 shadow-xs">
+            <h2 className="font-heading text-lg sm:text-xl font-extrabold text-ink mb-2">
+              Service areas
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Global Marketing Solutions serves businesses across L. B. Nagar, Hyderabad, Secunderabad,
+              Telangana, and Andhra Pradesh for mobile vans, auto branding, signage, and commercial printing.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-white p-6 shadow-xs">
+            <h2 className="font-heading text-lg sm:text-xl font-extrabold text-ink mb-2">
+              Frequently Asked Questions
+            </h2>
+            <h3 className="font-heading text-sm sm:text-base font-bold text-ink mb-1.5">
+              How do I contact GMS for a quote?
+            </h3>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Call our sales number +91 99853 30008 or use the website enquiry form above with your
+              required format, locality, quantity, and campaign dates.
+            </p>
+          </div>
         </div>
       </section>
     </>

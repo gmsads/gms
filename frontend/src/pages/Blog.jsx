@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Calendar, Clock, ArrowRight, Search } from 'lucide-react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import { blogCategories, fetchBlogsFromApi } from '../data/blogs';
 
@@ -202,9 +204,10 @@ export default function Blog() {
   return (
     <>
       <SEOHead
-        title="Advertising, Branding, Signage & Printing Blog | Global Marketing Solutions (GMS) Hyderabad"
-        description="Read expert insights, guides, and case studies on Mobile Van Advertising, 3D LED Sign Boards, Auto Rickshaw Branding, Outdoor Hoardings, and Commercial Printing in Hyderabad."
+        title={seoOverrides['/blog'].title}
+        description={seoOverrides['/blog'].description}
         canonicalPath="/blog"
+        extraSchema={[seoOverrides['/blog'].extraSchema, getFaqSchema(seoOverrides['/blog'].faqs)]}
         breadcrumbs={[
           { label: 'Home', path: '/' },
           { label: 'Blog', path: '/blog' }
@@ -268,7 +271,7 @@ export default function Blog() {
           {/* Compact kinetic headline */}
           <h1 className="font-heading font-black text-white leading-tight tracking-tight max-w-4xl text-2xl sm:text-3xl lg:text-[38px]">
             <KineticHeading
-              text="STRATEGIES THAT DRIVE"
+              text="Advertising, Branding &"
               inView={inViewHero}
               delay={0.3}
               wordDelay={0.06}
@@ -281,11 +284,11 @@ export default function Blog() {
                 className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent italic"
                 style={{ fontStyle: 'italic' }}
               >
-                HYPERLOCAL
+                Printing
               </motion.span>
             </span>{' '}
             <KineticHeading
-              text="LEADS &amp; ROI."
+              text="Guides"
               inView={inViewHero}
               delay={0.9}
               wordDelay={0.06}
@@ -300,9 +303,26 @@ export default function Blog() {
             className="mt-3 max-w-3xl space-y-2.5"
           >
             <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-              Read actionable playbooks and manufacturing guides on Mobile Van Advertising, 3D LED Letter Acrylic Sign Boards,
-              Auto Rickshaw Branding, and Commercial Printing in Hyderabad.
+              Use our practical guides to compare advertising formats, prepare artwork and plan
+              neighbourhood campaigns across Hyderabad.
             </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href="#blog-articles"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gold-gradient text-[#0B2545] text-xs font-heading font-extrabold uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity"
+              >
+                Explore campaign guides
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+              <Link
+                to="/products/mobile-van-branding-service"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-heading font-bold hover:bg-white/20 transition-colors"
+              >
+                Mobile van advertising guide destination
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
 
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
               {[
@@ -408,12 +428,66 @@ export default function Blog() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <div id="blog-articles" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {filteredBlogs.map((post, idx) => (
                 <BlogCard key={post._id || post.slug} post={post} index={idx} />
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="py-10 bg-white border-t border-border">
+        <div className="container-luxury grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Campaign planning guides
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Step-by-step planning insights for ATL, BTL, mobile van roadshows, and hyperlocal Hyderabad promotions.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Format comparisons
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Compare outdoor hoardings, transit branding, LED sign boards, and canopy activations to choose the right mix.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Printing guides
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Practical tips on artwork preparation, paper weights, and finishes for flyers, brochures, and pamphlets.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Case studies
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Real examples and campaign takeaways from Global Marketing Solutions executions across Hyderabad.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-ivory border-t border-border">
+        <div className="container-luxury max-w-4xl">
+          <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-ink mb-4">
+            Frequently Asked Questions
+          </h2>
+          <div className="rounded-xl border border-border bg-white p-5 sm:p-6 shadow-xs">
+            <h3 className="font-heading text-sm sm:text-base font-bold text-ink mb-2">
+              What will I learn from GMS guides?
+            </h3>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Learn how to choose a format, specify a brief and evaluate campaign execution for
+              local advertising projects.
+            </p>
+          </div>
         </div>
       </section>
     </>

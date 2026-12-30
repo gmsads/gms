@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Star,
   MapPin,
@@ -9,6 +10,8 @@ import {
 } from 'lucide-react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import Button from '../components/common/Button';
 import { ratingSummary, testimonials } from '../data/testimonials';
@@ -230,9 +233,10 @@ export default function Testimonials() {
   return (
     <>
       <SEOHead
-        title="Verified Customer Reviews & Testimonials | Global Marketing Solutions (GMS) Hyderabad"
-        description="Read genuine, verified customer ratings and testimonials for Global Marketing Solutions (GMS) in Hyderabad. Rated 4.1/5 across 37 reviews with 100% Quality Satisfaction on IndiaMART TrustSEAL."
+        title={seoOverrides['/testimonials'].title}
+        description={seoOverrides['/testimonials'].description}
         canonicalPath="/testimonials"
+        extraSchema={[seoOverrides['/testimonials'].extraSchema, getFaqSchema(seoOverrides['/testimonials'].faqs)]}
         breadcrumbs={[
           { label: 'Home', path: '/' },
           { label: 'Testimonials', path: '/testimonials' }
@@ -296,7 +300,7 @@ export default function Testimonials() {
           {/* Compact kinetic headline */}
           <h1 className="font-heading font-black text-white leading-tight tracking-tight max-w-4xl text-2xl sm:text-3xl lg:text-[38px]">
             <KineticHeading
-              text="HEAR IT DIRECTLY FROM"
+              text="Client Reviews &"
               inView={inViewHero}
               delay={0.3}
               wordDelay={0.06}
@@ -309,15 +313,9 @@ export default function Testimonials() {
                 className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent italic"
                 style={{ fontStyle: 'italic' }}
               >
-                5,000+
+                Testimonials
               </motion.span>
-            </span>{' '}
-            <KineticHeading
-              text="HAPPY CLIENTS."
-              inView={inViewHero}
-              delay={0.9}
-              wordDelay={0.06}
-            />
+            </span>
           </h1>
 
           {/* Body copy + inline stat pills + TrustSEAL badge */}
@@ -328,9 +326,28 @@ export default function Testimonials() {
             className="mt-3 max-w-3xl space-y-2.5"
           >
             <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-              Read real, authentic written reviews from business owners, marketing managers, and showroom
-              directors who rely on GMS for high-visibility mobile van advertising, 3D LED signage, and printing.
+              Read customer feedback on advertising, signage, and printing projects executed by
+              Global Marketing Solutions in Hyderabad, with verified review dates and service
+              context.
             </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => openEnquiryModal()}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gold-gradient text-[#0B2545] text-xs font-heading font-extrabold uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity"
+              >
+                Request a project consultation
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+              <Link
+                to="/portfolio"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-heading font-bold hover:bg-white/20 transition-colors"
+              >
+                See actual campaign work
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-gradient text-[#0B2545] font-heading font-black text-xs shadow-gold-glow">
@@ -395,6 +412,56 @@ export default function Testimonials() {
         </div>
       </section>
 
+      {/* H2 Overview & FAQ */}
+      <section className="py-10 bg-white border-t border-border">
+        <div className="container-luxury grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Verified feedback
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Authentic written reviews across mobile van advertising, 3D LED signage, auto branding, and commercial printing.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Review sources
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Each published review displays the client name, city, service category, and date from IndiaMART TrustSEAL and direct client feedback.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Case studies
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              <Link to="/portfolio" className="text-brand-indigo font-bold hover:underline">
+                See actual campaign work
+              </Link>{' '}
+              executed across Hyderabad and Telangana.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-ivory border-t border-border">
+        <div className="container-luxury max-w-4xl">
+          <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-ink mb-4">
+            Frequently Asked Questions
+          </h2>
+          <div className="rounded-xl border border-border bg-white p-5 sm:p-6 shadow-xs">
+            <h3 className="font-heading text-sm sm:text-base font-bold text-ink mb-2">
+              Where are the reviews sourced?
+            </h3>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Published customer reviews are sourced from verified IndiaMART TrustSEAL profiles and
+              direct client feedback, showing the review date and service context.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* BOTTOM CTA */}
       <section className="bg-gms-dark-gradient text-white py-10 sm:py-14 border-t border-white/10">
         <div className="container-luxury flex flex-col md:flex-row md:items-center justify-between gap-5">
@@ -414,7 +481,7 @@ export default function Testimonials() {
             </p>
           </div>
           <Button onClick={() => openEnquiryModal()} variant="gold" icon={ArrowUpRight}>
-            Request a Quote
+            Request a project consultation
           </Button>
         </div>
       </section>

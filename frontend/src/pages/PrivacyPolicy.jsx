@@ -13,6 +13,8 @@ import {
   AlertCircle
 } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import { companyInfo } from '../data/company';
 
@@ -56,9 +58,10 @@ export default function PrivacyPolicy() {
   return (
     <>
       <SEOHead
-        title="Privacy Policy | Global Marketing Solutions (GMS) Hyderabad"
-        description="Read the official Privacy Policy of Global Marketing Solutions (GMS) in Hyderabad and learn how your personal information is collected, used, stored, and protected."
+        title={seoOverrides['/privacy'].title}
+        description={seoOverrides['/privacy'].description}
         canonicalPath="/privacy"
+        extraSchema={[seoOverrides['/privacy'].extraSchema, getFaqSchema(seoOverrides['/privacy'].faqs)]}
         breadcrumbs={[
           { label: 'Home', path: '/' },
           { label: 'Privacy Policy', path: '/privacy' }
@@ -122,7 +125,7 @@ export default function PrivacyPolicy() {
           {/* Compact kinetic headline */}
           <h1 className="font-heading font-black text-white leading-tight tracking-tight max-w-4xl text-2xl sm:text-3xl lg:text-[38px]">
             <KineticHeading
-              text="PRIVACY POLICY &"
+              text="Privacy"
               inView={inViewHero}
               delay={0.3}
               wordDelay={0.06}
@@ -135,15 +138,9 @@ export default function PrivacyPolicy() {
                 className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent italic"
                 style={{ fontStyle: 'italic' }}
               >
-                DATA PROTECTION
+                Policy
               </motion.span>
-            </span>{' '}
-            <KineticHeading
-              text="STANDARDS."
-              inView={inViewHero}
-              delay={0.9}
-              wordDelay={0.06}
-            />
+            </span>
           </h1>
 
           {/* Body copy + inline stat pills */}
@@ -154,9 +151,25 @@ export default function PrivacyPolicy() {
             className="mt-3 max-w-3xl space-y-2.5"
           >
             <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-              Global Marketing Solutions (“GMS”, “we”, “us”, or “our”) respects your privacy and is committed
-              to protecting the personal information you provide to us.
+              Global Marketing Solutions (“GMS”, “we”, “us”, or “our”) explains what information we
+              collect with enquiries, why it is collected, and how visitors can request help with
+              privacy.
             </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <Link
+                to="/contact-us"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gold-gradient text-[#0B2545] text-xs font-heading font-extrabold uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity"
+              >
+                Contact privacy owner
+              </Link>
+              <Link
+                to="/contact-us"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-heading font-bold hover:bg-white/20 transition-colors"
+              >
+                Contact GMS
+              </Link>
+            </div>
 
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
               {[
@@ -542,6 +555,42 @@ export default function PrivacyPolicy() {
                 acknowledge that you have read and understood this Privacy Policy.
               </p>
             </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-xl border border-border bg-white p-4">
+              <h2 className="font-heading text-sm font-extrabold text-ink mb-1">Data collected</h2>
+              <p className="text-xs text-ink-muted">Name, phone, email, company, and project brief submitted via enquiry forms or direct contact.</p>
+            </div>
+            <div className="rounded-xl border border-border bg-white p-4">
+              <h2 className="font-heading text-sm font-extrabold text-ink mb-1">Purpose</h2>
+              <p className="text-xs text-ink-muted">Used to respond to enquiries, issue quotations, deliver campaigns, and meet legal duties.</p>
+            </div>
+            <div className="rounded-xl border border-border bg-white p-4">
+              <h2 className="font-heading text-sm font-extrabold text-ink mb-1">Retention</h2>
+              <p className="text-xs text-ink-muted">Kept only as needed for customer communication, project execution, and compliance.</p>
+            </div>
+            <div className="rounded-xl border border-border bg-white p-4">
+              <h2 className="font-heading text-sm font-extrabold text-ink mb-1">Contact and rights</h2>
+              <p className="text-xs text-ink-muted">Reach our L. B. Nagar desk at +91 99853 30008 for privacy help or data updates.</p>
+            </div>
+          </div>
+
+          <div className="mt-6 rounded-xl border border-border bg-white p-5 sm:p-6 shadow-xs">
+            <h2 className="font-heading text-lg font-extrabold text-ink mb-2">
+              Frequently Asked Questions
+            </h2>
+            <h3 className="font-heading text-sm font-bold text-ink mb-1">
+              How can I contact GMS about privacy?
+            </h3>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Use the contact details on this privacy notice — call +91 99853 30008, email
+              globalmarketingsolutions99@gmail.com, or visit our{' '}
+              <Link to="/contact-us" className="text-brand-indigo font-bold hover:underline">
+                Contact Us
+              </Link>{' '}
+              page.
+            </p>
           </div>
         </div>
       </section>

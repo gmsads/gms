@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, MapPin, Eye, X, MessageSquareQuote, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import Button from '../components/common/Button';
 import { portfolioCategories, portfolioItems } from '../data/portfolio';
@@ -108,9 +110,10 @@ export default function Portfolio() {
   return (
     <>
       <SEOHead
-        title="Advertising & Signage Portfolio in Hyderabad | Our Work | Global Marketing Solutions"
-        description="Explore authentic project visuals of Mobile Van Advertising, Outdoor Hoardings, Auto Rickshaw & Bus Branding, 3D LED & Acrylic Sign Boards, Commercial Printing & Sky Balloons executed by GMS in Hyderabad."
+        title={seoOverrides['/portfolio'].title}
+        description={seoOverrides['/portfolio'].description}
         canonicalPath="/portfolio"
+        extraSchema={[seoOverrides['/portfolio'].extraSchema, getFaqSchema(seoOverrides['/portfolio'].faqs)]}
         breadcrumbs={[
           { label: 'Home', path: '/' },
           { label: 'Our Work', path: '/portfolio' }
@@ -174,7 +177,7 @@ export default function Portfolio() {
           {/* Compact kinetic headline */}
           <h1 className="font-heading font-black text-white leading-tight tracking-tight max-w-4xl text-2xl sm:text-3xl lg:text-[38px]">
             <KineticHeading
-              text="CAMPAIGNS THAT COMMANDED"
+              text="Advertising &"
               inView={inViewHero}
               delay={0.3}
               wordDelay={0.06}
@@ -187,11 +190,11 @@ export default function Portfolio() {
                 className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent italic"
                 style={{ fontStyle: 'italic' }}
               >
-                ATTENTION
+                Branding
               </motion.span>
             </span>{' '}
             <KineticHeading
-              text="ACROSS HYDERABAD."
+              text="Portfolio"
               inView={inViewHero}
               delay={0.9}
               wordDelay={0.06}
@@ -206,9 +209,28 @@ export default function Portfolio() {
             className="mt-3 max-w-3xl space-y-2.5"
           >
             <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-              Explore authentic photographs of our mobile van fleets, outdoor hoardings, auto rickshaw and
-              bus wraps, 3D LED acrylic sign boards, offset printing, and promotional sky balloons across Hyderabad.
+              Explore completed advertising and branding projects executed by Global Marketing
+              Solutions across Hyderabad — covering outdoor campaigns, vehicle branding, signage,
+              commercial printing, and web development.
             </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => openEnquiryModal('Similar Campaign Enquiry', 'Portfolio')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gold-gradient text-[#0B2545] text-xs font-heading font-extrabold uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity"
+              >
+                Discuss a similar project
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-heading font-bold hover:bg-white/20 transition-colors"
+              >
+                Services behind the projects
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
 
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
               {[
@@ -327,6 +349,60 @@ export default function Portfolio() {
                 </div>
               </motion.article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-10 bg-white border-t border-border">
+        <div className="container-luxury grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Outdoor campaigns
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Hoardings, sky balloons, canopy tents, and on-ground activations across key Hyderabad localities.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Vehicle branding
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Mobile display vans, LED video vans, auto rickshaw hoods, and bus wraps across high-traffic corridors.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Printing and signage
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              In-house 3D LED acrylic sign boards, No Parking boards, commercial pamphlets, and flyers.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-ivory p-5">
+            <h2 className="font-heading text-base sm:text-lg font-extrabold text-ink mb-1.5">
+              Project case studies
+            </h2>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Click any project card above to inspect multi-photo execution galleries by format and locality.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-ivory border-t border-border">
+        <div className="container-luxury max-w-4xl">
+          <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-ink mb-4">
+            Frequently Asked Questions
+          </h2>
+          <div className="rounded-xl border border-border bg-white p-5 sm:p-6 shadow-xs">
+            <h3 className="font-heading text-sm sm:text-base font-bold text-ink mb-2">
+              Can I see examples of similar projects?
+            </h3>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Browse relevant work by industry and advertising format, then ask the team to discuss
+              a comparable brief.
+            </p>
           </div>
         </div>
       </section>

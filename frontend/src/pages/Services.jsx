@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import SEOHead from '../components/common/SEOHead';
+import { seoOverrides } from '../data/seoOverrides';
+import { getFaqSchema } from '../utils/seo';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import SectionHeading from '../components/common/SectionHeading';
 import ServiceCard from '../components/common/ServiceCard';
@@ -105,7 +107,7 @@ function ServicesHero() {
         {/* Compact kinetic headline */}
         <h1 className="font-heading font-black text-white leading-tight tracking-tight max-w-4xl text-2xl sm:text-3xl lg:text-[38px]">
           <KineticHeading
-            text="FULL-SPECTRUM BRAND"
+            text="Advertising, Branding,"
             inView={inView}
             delay={0.3}
             wordDelay={0.06}
@@ -118,11 +120,11 @@ function ServicesHero() {
               className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent italic"
               style={{ fontStyle: 'italic' }}
             >
-              VISIBILITY
+              Signage &amp; Printing
             </motion.span>
           </span>{' '}
           <KineticHeading
-            text="SOLUTIONS."
+            text="Services"
             inView={inView}
             delay={0.9}
             wordDelay={0.06}
@@ -137,9 +139,26 @@ function ServicesHero() {
           className="mt-3 max-w-3xl space-y-2.5"
         >
           <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-            From mobile LED video vans and transit wraps to in-house 3D acrylic signage manufacturing,
-            weatherproof hoardings, and commercial printing — 1-stop execution across Hyderabad &amp; Telangana.
+            Explore GMS advertising, branding, printing and digital solutions by campaign goal.
+            Compare outdoor, transit, print and signage formats before requesting a proposal.
           </p>
+
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <Link
+              to="/contact-us"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gold-gradient text-[#0B2545] text-xs font-heading font-extrabold uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity"
+            >
+              Plan my campaign
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              to="/products/mobile-van-branding-service"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-heading font-bold hover:bg-white/20 transition-colors"
+            >
+              Mobile van advertising
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
             {[
@@ -205,9 +224,10 @@ export default function Services() {
   return (
     <>
       <SEOHead
-        title="Advertising, Branding, Signage & Printing Services in Hyderabad | GMS"
-        description="Explore all 26 advertising and printing service categories by Global Marketing Solutions (GMS) in Hyderabad: Mobile Van Advertising, Auto Rickshaw Ads, LED Sign Boards, No Parking Boards, Sky Balloons & Offset Printing."
+        title={seoOverrides['/services'].title}
+        description={seoOverrides['/services'].description}
         canonicalPath="/services"
+        extraSchema={[seoOverrides['/services'].extraSchema, getFaqSchema(seoOverrides['/services'].faqs)]}
         breadcrumbs={[
           { label: 'Home', path: '/' },
           { label: 'Services', path: '/services' }
@@ -223,7 +243,7 @@ export default function Services() {
         <div className="container-luxury">
           <SectionHeading
             eyebrow="7 Core Business Divisions"
-            title="Integrated Brand Visibility Formats"
+            title="Outdoor and transit media"
             subtitle="Each division is backed by in-house design, fabrication, printing, and field installation teams in Hyderabad."
           />
 
@@ -274,7 +294,7 @@ export default function Services() {
         <div className="container-luxury">
           <SectionHeading
             eyebrow="Complete Category Directory"
-            title="All 26 Verified Service & Product Categories"
+            title="Print and signage"
             subtitle="Click any category or individual solution below to view specifications or request a direct quotation."
           />
 
@@ -344,6 +364,44 @@ export default function Services() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-10 bg-white border-t border-border">
+        <div className="container-luxury grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-xl border border-border bg-ivory p-6">
+            <h2 className="font-heading text-lg sm:text-xl font-extrabold text-ink mb-2">
+              Digital solutions
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Website design, digital marketing, and integrated online visibility solutions built to complement your outdoor and transit advertising campaigns.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-ivory p-6">
+            <h2 className="font-heading text-lg sm:text-xl font-extrabold text-ink mb-2">
+              Planning and execution
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              End-to-end campaign planning, route selection, in-house fabrication, printing, and on-ground deployment managed from our L. B. Nagar, Hyderabad facility.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-ivory border-t border-border">
+        <div className="container-luxury max-w-4xl">
+          <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-ink mb-4">
+            Frequently Asked Questions
+          </h2>
+          <div className="rounded-xl border border-border bg-white p-5 sm:p-6 shadow-xs">
+            <h3 className="font-heading text-sm sm:text-base font-bold text-ink mb-2">
+              How do I choose an advertising format?
+            </h3>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Start with your target area, campaign duration and budget. Compare options based on
+              visibility, audience and execution requirements.
+            </p>
           </div>
         </div>
       </section>
